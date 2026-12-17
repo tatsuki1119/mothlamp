@@ -4,8 +4,7 @@
 <div id="page-ogimg" style="display: none;">https://assets.mothlamp.info/logo/tatsu-ogimg.jpg</div>
 
 <!--
-このページで使うリソース（共通読み込み以外）:
-  https://assets.mothlamp.info/js/components/popup-img-20261215.js（ページ下部の #popupimg-modal 内）
+このページで使うリソース（共通読み込み以外）: なし
 
 サンプルの追加方法:
   <div class="contents_block howto-item"> の中に、説明と <template class="howto-src">（見せたい HTML）を書く。
@@ -78,10 +77,10 @@
 
 <div class="contents_block howto-item" id="howto-popup-img">
     <h3>popup-img（画像の拡大表示）</h3>
-    <p>画像を押すと全画面で拡大表示する。a.phanart-popup-orig-link があると元投稿へのリンクも出る。protected-img と併用可。</p>
+    <p>画像を押すと全画面で拡大表示する。a.phanart-popup-orig-link があると元投稿へのリンクも出る（文字は a の中身、空なら「X(Twitter)の投稿はこちら」。新しいタブで開く）。protected-img と併用可。モーダルは js が自動で作るので、ページには画像の HTML だけ書けばよい。</p>
     <ul class="howto-files">
         <li>css: assets css/components/popup-img（共通）</li>
-        <li>js: assets js/components/popup-img（<b>ページ内</b>。下の #popupimg-modal ごとページに 1 つ置く）</li>
+        <li>js: assets js/components/popup-img（共通）</li>
     </ul>
     <template class="howto-src">
 <div class="popupimg-wrapper">
@@ -90,8 +89,6 @@
     <a class="phanart-popup-orig-link" href="https://x.com/ta_moon_"></a>
 </div>
     </template>
-    <p>ページに 1 つ必要なモーダル（このページの末尾にあるもの）:</p>
-    <pre class="howto-code" id="howto-popup-modal-code"></pre>
 </div>
 
 <div class="contents_block howto-item" id="howto-protected-img">
@@ -361,11 +358,6 @@ $("#pagination-top").html(html);</pre>
             }
         });
 
-        // popup-img のモーダル HTML（script タグ込み）
-        const modal = document.getElementById("popupimg-modal");
-        document.getElementById("howto-popup-modal-code").textContent =
-            modal.outerHTML.replace(/ style="[^"]*"/g, "");
-
         // 目次
         document.querySelectorAll(".howto-item").forEach(function (item) {
             const title = item.querySelector("h3").textContent;
@@ -382,15 +374,3 @@ $("#pagination-top").html(html);</pre>
         })();
     })();
 </script>
-
-
-<!-- popup-img: 実演の画像を作った後に読むため、ページ内 script より後に置く -->
-<div id="popupimg-modal">
-    <span id="popupimg-modal-close">×</span>
-    <img id="popupimg-modal-img">
-    <div id="popupimg-modal-protected-img-wrapper" class="protected-img-wrapper">
-        <img id="popupimg-modal-protected-img" class="protected-img">
-    </div>
-    <p><a id="popupimg-modal-orig-link" href="">X(Twitter)の投稿はこちら</a></p>
-    <script src="https://assets.mothlamp.info/js/components/popup-img-20261215.js"></script>
-</div>
