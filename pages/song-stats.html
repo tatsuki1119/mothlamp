@@ -6,7 +6,7 @@
 このページで使うリソース（共通読み込み以外）: /static/js/song-stats-20261217.js
 -->
 <div id="page-title" style="display: none;">披露統計 [誘蛾灯の導き]</div>
-<div id="page-description" style="display: none;">ファントムシータの曲ごとのライブ披露回数・初披露日・最終披露日の一覧です。</div>
+<div id="page-description" style="display: none;">ファントムシータの曲ごとのライブ披露回数・最終披露日の一覧です。</div>
 
 <style>
     .song-stats-scroll {
@@ -85,7 +85,7 @@
 
 <div class="contents_block">
     <h1 class="glitch-text">披露統計</h1>
-    <p class="keep-all-break-word">セットリストをもとに、<wbr>曲ごとのライブ披露回数・<wbr>初披露日・<wbr>最終披露日を<wbr>まとめています。<wbr>下線付きの曲名から<wbr>曲ページへ移動できます。<wbr>見出しをクリックで<wbr>並べ替えできます。</p>
+    <p class="keep-all-break-word">セットリストをもとに、<wbr>曲ごとのライブ披露回数・<wbr>最終披露日を<wbr>まとめています。</p>
 </div>
 
 <div class="contents_block">
@@ -96,7 +96,6 @@
                 <tr>
                     <th data-key="order">曲</th>
                     <th data-key="count" class="num">回数</th>
-                    <th data-key="first">初披露</th>
                     <th data-key="last">最終披露</th>
                 </tr>
             </thead>
@@ -144,14 +143,13 @@
                     title: song.title,
                     link: song.list !== false,
                     count: st.count,
-                    first: st.first,
                     last: st.last,
                     days: st.daysSince // 最終披露からの経過日数（最終披露の欄に併記）
                 };
             });
 
             const pad = n => String(n).padStart(2, "0");
-            $("#song-stats-today").text(`経過日数の基準日: ${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}（今日）`);
+            $("#song-stats-today").text(`経過日数の基準日: ${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`);
 
             const $table = $("#song-stats-table");
             const $tbody = $table.find("tbody");
@@ -165,7 +163,6 @@
                 <tr class="${r.count ? "" : "zero"}">
                     <td class="song">${name}</td>
                     <td class="num">${r.count}</td>
-                    <td>${esc(r.first || "-")}</td>
                     <td>${esc(r.last || "-")}${r.last ? `<br><span class="days">${esc(SongStats.formatDays(r.days))}</span>` : ""}</td>
                 </tr>`;
                 }).join(""));
@@ -187,8 +184,8 @@
                 render();
             }
 
-            // 最初にクリックしたときの向き（曲は JSON 順、回数は多い順、初披露は古い順、最終披露は新しい順）
-            const FIRST_DIR = { order: "asc", count: "desc", first: "asc", last: "desc" };
+            // 最初にクリックしたときの向き（曲は JSON 順、回数は多い順、最終披露は新しい順）
+            const FIRST_DIR = { order: "asc", count: "desc", last: "desc" };
 
             $table.find("th").on("click", function () {
                 const key = $(this).data("key");
