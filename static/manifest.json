@@ -1,6 +1,9 @@
 {
+    "id": "/",
     "name": "誘蛾灯の導き 非公式ファンサイト",
     "short_name": "誘蛾灯の導き",
+    "description": "誘蛾灯の導き ファントムシータ非公式ファンサイト",
+    "lang": "ja",
     "display": "standalone",
     "scope": "/",
     "start_url": "/",
@@ -10,7 +13,26 @@
     "icons": [
         {
             "src": "/apple-touch-icon.png",
-            "sizes": "180x180"
+            "sizes": "180x180",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/img/pwa/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/static/img/pwa/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/static/img/pwa/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
         }
     ]
 }

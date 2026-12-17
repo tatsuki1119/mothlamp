@@ -32,6 +32,20 @@
     <meta name="twitter:description" content="誘蛾灯の導き ファントムシータ非公式ファンサイトへようこそ。怪忌蝶の魅力に一緒に憑りつかれましょう。">
     <meta name="twitter:url" content="https://mothlamp.info/">
     <meta name="twitter:image" content="https://mothlamp.info/static/ogimg.png">
+    <title>誘蛾灯の導き</title>
+
+    <!-- favicon / apple / pwa（<asset> は head を閉じてしまうため、head に置くタグは <asset> より前に書く） -->
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#600E0E">
+    <link rel="manifest" href="/static/manifest.json">
+    <!-- phone number disable -->
+    <meta name="format-detection" content="telephone=no">
+
     <!-- jquery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
@@ -63,7 +77,7 @@
     <asset type="js" src="/js/core/load-contents-20250119.js"></asset>
     <asset type="js" src="/js/components/menu-20240924.js"></asset>
     <asset type="js" src="/js/components/para-20240209.js"></asset>
-    <asset type="js" src="/js/components/pwa-20240209.js"></asset>
+    <asset type="js" src="/js/components/pwa-20261217.js"></asset>
     <!-- <asset type="js" src="/js/components/reload-20240326.js"></asset> -->
     <asset type="js" src="/js/components/twitter-20250531.js"></asset>
     <asset type="js" src="/js/components/youtube-20251202.js"></asset>
@@ -128,19 +142,6 @@
     <script src="/static/js/components/butterfly-list-20250531.js"></script>
 
 
-    <!-- favicon -->
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <!-- apple -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="true">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <!-- pwa -->
-    <link rel="manifest" href="/static/manifest.json">
-
-    <!-- phone number disable -->
-    <meta name="format-detection" content="telephone=no">
-
     <!-- google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,7 +179,6 @@
         } */
     </style>
     <!-- tatsu head end -->
-    <title>誘蛾灯の導き</title>
 </head>
 
 <body ontouchstart="">
