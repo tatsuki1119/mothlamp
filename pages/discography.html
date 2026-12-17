@@ -189,6 +189,11 @@ Discography（一覧・曲ページ共通）
             return !!song.release;
         }
 
+        // 一覧のサムネイル用: Apple Music（mzstatic）の画像は URL 末尾の「1024x1024.jpg」等を書き換えると縮小版が返る
+        function thumb(url, size) {
+            return /mzstatic\.com\//.test(url) ? url.replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/, `/${size}x${size}.jpg`) : url;
+        }
+
         function backLink() {
             return `
 <div class="contents_block contents_block_has_a">
@@ -215,7 +220,7 @@ Discography（一覧・曲ページ共通）
             <a href="/?p=discography&s=${encodeURIComponent(id)}" class="discography-a">
                 <p class="discography-name keep-all-break-word">${esc(song.title)}${isReady(song) ? "" : `<br><span class="discography-unreleased">(未リリース)</span>`}</p>
                 ${song.artwork
-                    ? `<img src="${esc(song.artwork)}" alt="" class="discography-img">`
+                    ? `<img src="${esc(thumb(song.artwork, 600))}" alt="" class="discography-img" loading="lazy">`
                     : `<div class="discography-img discography-noart"></div>`}
             </a>
         </div>`).join("");
@@ -227,7 +232,7 @@ Discography（一覧・曲ページ共通）
     <h2>${esc(group.title)}</h2>
     <div style="position:relative;">
         <div class="protected-img-wrapper">
-            <img src="${esc(group.artwork)}" alt="artwork" class="protected-img"
+            <img src="${esc(group.artwork)}" alt="artwork" class="protected-img" loading="lazy"
                 style="max-width: 60%; max-height: 50vh; margin: auto;">
         </div>
         ${group.link ? `<p><a href="${esc(group.link)}" style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>` : ""}

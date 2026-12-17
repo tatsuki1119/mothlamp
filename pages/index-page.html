@@ -5,35 +5,30 @@
     <p style="text-align: center;">ファントムシータ 非公式 ファンサイト</p>
 </div> -->
 
+<!-- KV: 画面幅で sp / pc を切替。picture で該当する 1 枚だけを、画面密度に合う幅で読み込む
+     元画像: kv-sp.jpeg (2476x2988) / kv-pc.jpeg (5246x2988) → WebP q90 に縮小（表示幅 最大 sp 726px / pc 920px） -->
 <div id="kv-container">
-    <div class="kv-sp">
+    <div class="kv">
         <div class="protected-img-wrapper">
-            <img src="/static/kv-sp.jpeg" alt="誘蛾灯の導き kv-sp" class="protected-img">
-        </div>
-    </div>
-    <div class="kv-pc">
-        <div class="protected-img-wrapper">
-            <img src="/static/kv-pc.jpeg" alt="誘蛾灯の導き kv-pc" class="protected-img">
+            <picture>
+                <source media="(min-width: 767px)"
+                    srcset="/static/kv-pc-1000.webp 1000w, /static/kv-pc-1840.webp 1840w, /static/kv-pc-2760.webp 2760w"
+                    sizes="min(920px, calc(100vw - 40px))">
+                <img src="/static/kv-sp-1200.webp"
+                    srcset="/static/kv-sp-800.webp 800w, /static/kv-sp-1200.webp 1200w, /static/kv-sp-1500.webp 1500w"
+                    sizes="calc(100vw - 40px)"
+                    alt="誘蛾灯の導き" class="protected-img" fetchpriority="high">
+            </picture>
         </div>
     </div>
 </div>
 
 <style>
-    .kv-sp {
-        display: block;
+    .kv {
         aspect-ratio: 2476 / 2988;
 
         @media screen and (min-width: 767px) {
-            display: none;
-        }
-    }
-
-    .kv-pc {
-        display: none;
-        aspect-ratio: 5246 / 2988;
-
-        @media screen and (min-width: 767px) {
-            display: block;
+            aspect-ratio: 5246 / 2988;
         }
     }
 

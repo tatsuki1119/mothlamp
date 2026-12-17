@@ -2,50 +2,151 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://mothlamp.info/</loc>
-        <lastmod>2025-08-29</lastmod>
+        <lastmod>2026-12-17</lastmod>
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=site.about</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-        <url>
         <loc>https://mothlamp.info/?p=schedule</loc>
-        <lastmod>2025-08-29</lastmod>
+        <lastmod>2026-11-22</lastmod>
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=web</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-    <url>
-        <loc>https://mothlamp.info/?p=site.notice</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-    <url>
-        <loc>https://mothlamp.info/?p=phanart</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-        <url>
-        <loc>https://mothlamp.info/?p=site.donation</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-    <url>
-        <loc>https://mothlamp.info/?p=site.discord</loc>
-        <lastmod>2025-08-29</lastmod>
+        <loc>https://mothlamp.info/?p=discography</loc>
+        <lastmod>2026-12-17</lastmod>
     </url>
 
     <url>
         <loc>https://mothlamp.info/?p=setlist</loc>
-        <lastmod>2025-01-13</lastmod>
+        <lastmod>2026-12-17</lastmod>
     </url>
+
     <url>
         <loc>https://mothlamp.info/?p=song-stats</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=new-fan-guide</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=web</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=site.notice</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=site.about</loc>
+        <lastmod>2026-10-05</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=site.discord</loc>
+        <lastmod>2026-09-26</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=site.donation</loc>
+        <lastmod>2026-10-05</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=all-pages</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart</loc>
+        <lastmod>2025-10-06</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart.guoxoua</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart.guoxoua-nametag</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart.hisui-special</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart.oan</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=phanart.sanketsu</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=fancam.list</loc>
+        <lastmod>2026-09-26</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=fancam.posts</loc>
+        <lastmod>2026-09-26</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=other.hainenazo</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=other.ticket-results</loc>
+        <lastmod>2026-09-26</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=other.vlog-moth-to-a-flame</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.haine-test</loc>
+        <lastmod>2025-04-02</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.haine-test-2</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.haine-grave</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.raffle-sim</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.raffle-sim-aprilfool</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=play.phantom-land-goods</loc>
+        <lastmod>2026-12-17</lastmod>
+    </url>
+
+    <url>
+        <loc>https://mothlamp.info/?p=tools.watermark</loc>
         <lastmod>2026-12-17</lastmod>
     </url>
 </urlset>

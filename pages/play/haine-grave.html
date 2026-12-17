@@ -1,4 +1,4 @@
-<div id="page-title" style="display: none;">ハイネ墓地</div>
+<div id="page-title" style="display: none;">ハイネ墓地 [誘蛾灯の導き]</div>
 <div id="page-description" style="display: none;">推しの尊さによって4んでしまったハイネの墓場</div>
 
 <div class="contents_block">
@@ -75,7 +75,6 @@
     // 記事データを取得して表示
     $(document).ready(function () {
         $.getJSON(url, function (data) {
-            console.log("取得データ:", data);
 
             // name要素のみを抽出
             let names = data.map(item => item.name);
