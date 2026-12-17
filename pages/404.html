@@ -1,15 +1,5 @@
 <div id="page-title" style="display: none;">Page Not Found (404)</div>
 
-<script>
-    // 旧 URL の転送: /?p=discography.<曲ID> → /?p=discography&s=<曲ID>（2026-12 曲ページを 1 枚に統合）
-    (function () {
-        const m = (new URLSearchParams(window.location.search).get("p") || "").match(/^discography\.(.+)$/);
-        if (m) {
-            window.location.replace("/?p=discography&s=" + encodeURIComponent(m[1]) + window.location.hash);
-        }
-    })();
-</script>
-
 <div class="contents_block">
     <img src="https://assets.mothlamp.info/response/404 NotFound.png" alt="404">
     <p>logo: <a href="https://github.com/SAWARATSUKI/KawaiiLogos/tree/main">SAWARATSUKI/KawaiiLogos</a></p>
