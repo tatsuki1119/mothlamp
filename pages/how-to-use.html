@@ -3,66 +3,388 @@
 <div id="page-description" style="display: none;">各要素の使い方</div>
 <div id="page-ogimg" style="display: none;">https://assets.mothlamp.info/logo/tatsu-ogimg.jpg</div>
 
-<!-- 文章の区切り -->
+<!--
+このページで使うリソース（共通読み込み以外）:
+  https://assets.mothlamp.info/js/components/popup-img-20261215.js（ページ下部の #popupimg-modal 内）
+
+サンプルの追加方法:
+  <div class="contents_block howto-item"> の中に、説明と <template class="howto-src">（見せたい HTML）を書く。
+  ページ下部の script が template の中身を「HTML 例」として表示し、同じものを .howto-demo に複製して実演する。
+  実演しないもの（外部埋め込みなど）は template に data-no-demo を付ける。
+-->
+
 <div class="contents_block">
-    <span class="word-chunk">
-        <span class="word-chunk">aaaaaaaaaaaaaaaaaaaa</span><span class="word-chunk">bbbbbbbbbbbbbbbbbbbb
-        </span><span class="word-chunk">cccccccccccccccccccc</span><span class="word-chunk">dddddddddddddddddddd</span>
-    </span>
-</div>
-
-
-<!-- リンクのブロック -->
-<div class="contents_block contents_block_has_a">
-    <a class="contents_block_a" href="/?p="></a>
-    <p>text</p>
-</div>
-
-
-<!-- glitch text -->
-<div class="contents_block">
-    <p class="glitch-text">glitch text</p>
-</div>
-
-
-<!-- butterfly list -->
-<div class="contents_block">
-    <p>butterfly list</p>
+    <h1 class="glitch-text">HOW TO USE</h1>
+    <hr class="hr-no-margin">
+    <p>サイトで使っている部品のサンプル集。各部品の「何が起きるか」「必要な css / js」「HTML 例」と実演。</p>
     <ul class="butterfly-list">
         <li>
-            <p>aaaa</p>
+            <p><b>共通</b>: index.html で全ページに読み込み済み。ページには HTML を書くだけでよい</p>
         </li>
         <li>
-            <p>bbbb</p>
+            <p><b>ページ内</b>: 使うページで読み込む（ページ先頭のコメントに書いておく）</p>
         </li>
+        <li>
+            <p><b>assets</b> = https://assets.mothlamp.info/（nginx・app_main と共用）、<b>mothlamp</b> = /static/（mothlamp 専用）</p>
+        </li>
+    </ul>
+    <p>目次</p>
+    <ul id="howto-index" class="anchor-list"></ul>
+</div>
+
+
+<!-- ==================== base ==================== -->
+
+<div class="contents_block howto-item" id="howto-word-chunk">
+    <h3>word-chunk（文章の区切り）</h3>
+    <p>改行してよい位置を指定する。span の中では折り返さず、span の切れ目でだけ改行される。</p>
+    <ul class="howto-files">
+        <li>css: assets css/base/layout（共通）</li>
+    </ul>
+    <template class="howto-src">
+<p><span class="word-chunk">この条件で</span><span class="word-chunk">絞り込む</span></p>
+<p><span class="word-chunk">aaaaaaaaaaaaaaaaaaaa</span><span class="word-chunk">bbbbbbbbbbbbbbbbbbbb</span><span class="word-chunk">cccccccccccccccccccc</span></p>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-block-link">
+    <h3>contents_block_has_a（ブロック全体がリンク）</h3>
+    <p>contents_block 全体をクリックできるリンクにする。中の a.contents_block_a が全面を覆う。</p>
+    <ul class="howto-files">
+        <li>css: assets css/base/theme-dark（共通）</li>
+    </ul>
+    <template class="howto-src">
+<div class="contents_block contents_block_has_a">
+    <a class="contents_block_a" href="/?p=how-to-use"></a>
+    <p>ブロックのどこを押してもリンク先へ</p>
+</div>
+    </template>
+</div>
+
+
+<!-- ==================== assets components ==================== -->
+
+<div class="contents_block howto-item" id="howto-glitch">
+    <h3>glitch-animation（グリッチ文字）</h3>
+    <p>.glitch-text の文字がランダムな間隔でノイズのように揺れる。見出しに使う。後から追加された要素にも効く。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/glitch-animation（共通）</li>
+        <li>js: assets js/components/glitch-animation（共通）</li>
+    </ul>
+    <template class="howto-src">
+<h3 class="glitch-text">glitch text</h3>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-popup-img">
+    <h3>popup-img（画像の拡大表示）</h3>
+    <p>画像を押すと全画面で拡大表示する。a.phanart-popup-orig-link があると元投稿へのリンクも出る。protected-img と併用可。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/popup-img（共通）</li>
+        <li>js: assets js/components/popup-img（<b>ページ内</b>。下の #popupimg-modal ごとページに 1 つ置く）</li>
+    </ul>
+    <template class="howto-src">
+<div class="popupimg-wrapper">
+    <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img"
+        style="object-position: 50% 50%; /* 左,上 */">
+    <a class="phanart-popup-orig-link" href="https://x.com/ta_moon_"></a>
+</div>
+    </template>
+    <p>ページに 1 つ必要なモーダル（このページの末尾にあるもの）:</p>
+    <pre class="howto-code" id="howto-popup-modal-code"></pre>
+</div>
+
+<div class="contents_block howto-item" id="howto-protected-img">
+    <h3>protected-img（画像の保存防止）</h3>
+    <p>右クリック・長押しで保存しようとすると警告を出す。wrapper ごと覆うので画像を直接掴みにくくなる。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/protected-img（共通）</li>
+        <li>js: assets js/components/protected-img（共通）</li>
+    </ul>
+    <template class="howto-src">
+<div class="protected-img-wrapper">
+    <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="protected-img">
+</div>
+    </template>
+    <p>popup-img と併用する場合:</p>
+    <template class="howto-src">
+<div class="popupimg-wrapper protected-img-wrapper">
+    <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy"
+        class="popupimg-popup-img protected-img">
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-media-flex">
+    <h3>media-flex（画像の正方形グリッド）</h3>
+    <p>中の要素を正方形のタイルで並べる。popup-img と組み合わせて画像一覧に使う。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/media-flex（共通）</li>
+    </ul>
+    <template class="howto-src">
+<div class="media-flex-container">
+    <div class="popupimg-wrapper">
+        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img">
+    </div>
+    <div class="popupimg-wrapper">
+        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img">
+    </div>
+    <div class="popupimg-wrapper">
+        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img">
+    </div>
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-youtube">
+    <h3>youtube（YouTube 埋め込み）</h3>
+    <p>画面に入ったときに埋め込みを読み込む（遅延読み込み）。a の class で種類を選ぶ: yt-video-data（通常）/ yt-shorts-data（Shorts）/ yt-music-data（Music）。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/youtube（共通）</li>
+        <li>js: assets js/components/youtube（共通）</li>
+    </ul>
+    <template class="howto-src">
+<div class="yt-container">
+    <a class="yt-video-data" href="https://youtu.be/zGTIPZuaoy4"></a>
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-twitter">
+    <h3>twitter（X の投稿埋め込み）</h3>
+    <p>画面に入ったときに X の投稿を埋め込みに置き換える（遅延読み込み）。x.com の URL でよい。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/twitter（共通）</li>
+        <li>js: assets js/components/twitter（共通）</li>
+    </ul>
+    <p>（実演なし: 外部の投稿を読み込むため）</p>
+    <template class="howto-src" data-no-demo>
+<div class="tweet-container">
+    <a class="twitter-tweet-data" href="https://x.com/ユーザー名/status/投稿ID"></a>
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-pagination">
+    <h3>pagination（ページ送り）</h3>
+    <p>createPagination() がページ番号と「表示範囲 / 全件」の HTML を返す。番号を押すと URL の ?page= を書き換えて再読み込みする（他のクエリは維持）。6 ページ以上は途中を「-」で省略。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/pagination（共通）</li>
+        <li>js: assets js/components/pagination（共通）</li>
+    </ul>
+    <p>呼び出し例（上下に置くときは下側の最後の引数を true にする）:</p>
+    <pre class="howto-code">// createPagination(現在ページ, 全ページ数, 表示開始番号, 表示終了番号, 全件数, 下側か)
+const html = createPagination(5, 10, 81, 100, 200);
+$("#pagination-top").html(html);</pre>
+    <p>実演（上の呼び出しの結果）:</p>
+    <div class="howto-demo" id="howto-pagination-demo"></div>
+</div>
+
+<div class="contents_block howto-item" id="howto-visibility">
+    <h3>visibility-control（ローカル限定表示）</h3>
+    <p>.local は自宅 LAN からのアクセス時だけ表示し、それ以外では削除する。.public はその逆側用（?mode=local で隠す）。本番で見ると下の実演の「local」は出ない。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/visibility-control（共通）</li>
+        <li>js: assets js/components/visibility-control（共通）</li>
+    </ul>
+    <template class="howto-src">
+<p class="public">public: 誰にでも表示</p>
+<p class="local">local: 自宅 LAN からのみ表示</p>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-filter">
+    <h3>filter（絞り込みボタン）</h3>
+    <p>絞り込み用のトグルボタンの見た目。.active で ON 表示。押したときの動きはページ側の js で書く（例: schedule）。</p>
+    <ul class="howto-files">
+        <li>css: assets css/components/filter（共通、形）+ mothlamp css/components/filter（共通、配色）</li>
+    </ul>
+    <template class="howto-src">
+<div class="filter-group">
+    <div class="filter-toggle active" data-key="all">ALL</div>
+    <div class="filter-toggle" data-key="live">LIVE</div>
+    <div class="filter-toggle" data-key="event">EVENT</div>
+</div>
+    </template>
+</div>
+
+
+<!-- ==================== mothlamp 専用 ==================== -->
+
+<div class="contents_block howto-item" id="howto-butterfly-list">
+    <h3>butterfly-list（蝶アイコンのリスト）【mothlamp 専用】</h3>
+    <p>ul.butterfly-list の各 li の先頭に蝶のアイコンを自動で付ける。</p>
+    <ul class="howto-files">
+        <li>css: mothlamp css/components/butterfly-list（共通）</li>
+        <li>js: mothlamp js/components/butterfly-list（共通）</li>
+    </ul>
+    <template class="howto-src">
+<ul class="butterfly-list">
+    <li><p>aaaa</p></li>
+    <li><p>bbbb</p></li>
+</ul>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-link-list">
+    <h3>link-list（リンク一覧）【mothlamp 専用】</h3>
+    <p>1 行ずつのリンク一覧。蝶アイコンは svg を直接書く。読み込み中表示の .list-loading も同じ css。</p>
+    <ul class="howto-files">
+        <li>css: mothlamp css/components/link-list（共通）</li>
+    </ul>
+    <template class="howto-src">
+<ul class="link-list">
+    <a href="/?p=schedule" class="link-list-a">
+        <li>
+            <p>
+                <svg role="img" aria-label="蝶々">
+                    <use href="#butterfly"></use>
+                </svg>スケジュール
+            </p>
+        </li>
+    </a>
+</ul>
+<div class="list-loading">
+    <svg role="img" aria-label="リボン"><use href="#butterfly"></use></svg>
+    Loading...
+    <svg role="img" aria-label="リボン"><use href="#butterfly"></use></svg>
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-link-btn">
+    <h3>link-btn（リンクボタン）【mothlamp 専用】</h3>
+    <p>右寄せの小さなボタン。「すべて見る」などに使う。.local-link-a は .local と組み合わせてローカル限定のボタンにする。</p>
+    <ul class="howto-files">
+        <li>css: mothlamp css/components/link-btn（共通）</li>
+    </ul>
+    <template class="howto-src">
+<div class="link-btn-div">
+    <a href="/?p=schedule" class="link-btn-a">すべて見る</a>
+</div>
+    </template>
+</div>
+
+<div class="contents_block howto-item" id="howto-official-link">
+    <h3>official-link（公式リンク・メンバー色リンク）【mothlamp 専用】</h3>
+    <p>アイコン付きのリンクボタン一覧。li に mona-link / miu-link / rinka-link / hisui-link / moka-link を付けるとメンバー色になる。</p>
+    <ul class="howto-files">
+        <li>css: mothlamp css/components/official-link（共通）</li>
+    </ul>
+    <template class="howto-src">
+<ul class="official-link">
+    <li>
+        <a class="official-a" href="https://phantomsiita.com/" target="_blank" rel="noreferrer">
+            <svg role="img" aria-label="リボン"><use href="#ribbon"></use></svg>ホームページ</a>
+    </li>
+    <li class="mona-link">
+        <a class="official-a" href="https://lit.link/psmona" target="_blank">
+            <svg role="img" aria-label="蝶々"><use href="#butterfly"></use></svg>もな</a>
+    </li>
+</ul>
+    </template>
+</div>
+
+
+<div class="contents_block">
+    <h3>サンプルなし</h3>
+    <ul class="butterfly-list">
+        <li><p>menu / loading / pwa / reload / para / footer: レイアウト用（index.html に組み込み済み）</p></li>
+        <li><p>captures, modal（assets css）: 2026-12 時点で未使用</p></li>
+        <li><p>diary（assets css）: app_main の日記ページ用</p></li>
     </ul>
 </div>
 
-<!-- 画像の保護 -->
-<div class="contents_block">
-    <p>protected img</p>
-    <div class="protected-img-wrapper">
-        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="protected-img">
-    </div>
-</div>
 
-<!-- 画像のポップアップ表示 -->
-<div class="contents_block">
-    <p>popup img</p>
-    <div class="popupimg-wrapper">
-        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img"
-            style="object-position: 50% 50%; /* 左,上 */">
-        <a class="phanart-popup-orig-link" href="https://x.com/ta_moon_"></a>
-    </div>
+<style>
+    .howto-files {
+        font-size: 0.85em;
+        opacity: 0.8;
+        margin: 4px 0 8px 1.2em;
+        list-style: disc;
+    }
 
-    <p>popup img protected</p>
-    <div class="popupimg-wrapper protected-img-wrapper">
-        <img src="https://assets.mothlamp.info/logo/tatsu-logo-star.png" alt="" loading="lazy" class="popupimg-popup-img protected-img"
-            style="object-position: 50% 50%; /* 左,上 */">
-        <a class="phanart-popup-orig-link" href="https://x.com/ta_moon_"></a>
-    </div>
-</div>
+    .howto-code {
+        background-color: rgba(0, 0, 0, 0.5);
+        border: 1px solid #555555;
+        border-radius: 4px;
+        padding: 8px;
+        margin: 4px 0 8px 0;
+        font-size: 12px;
+        line-height: 1.4;
+        overflow-x: auto;
+        white-space: pre;
+    }
 
+    .howto-demo {
+        border: 1px dashed #757575;
+        padding: 8px;
+        margin: 4px 0 12px 0;
+    }
+
+    .howto-label {
+        font-size: 0.8em;
+        opacity: 0.7;
+        margin: 0;
+    }
+</style>
+
+<script>
+    (function () {
+        // 共通のインデントを取り除く
+        function dedent(text) {
+            const lines = text.replace(/^\n+|\s+$/g, "").split("\n");
+            const indents = lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length);
+            const min = Math.min(...indents);
+            return lines.map(l => l.slice(min)).join("\n");
+        }
+
+        // template ごとに「HTML 例」と「実演」を作る
+        document.querySelectorAll("template.howto-src").forEach(function (tpl) {
+            const code = document.createElement("pre");
+            code.className = "howto-code";
+            code.textContent = dedent(tpl.innerHTML);
+
+            const label = document.createElement("p");
+            label.className = "howto-label";
+            label.textContent = "HTML 例";
+            tpl.before(label, code);
+
+            if (!tpl.hasAttribute("data-no-demo")) {
+                const demoLabel = document.createElement("p");
+                demoLabel.className = "howto-label";
+                demoLabel.textContent = "実演";
+                const demo = document.createElement("div");
+                demo.className = "howto-demo";
+                demo.appendChild(tpl.content.cloneNode(true));
+                tpl.after(demoLabel, demo);
+            }
+        });
+
+        // popup-img のモーダル HTML（script タグ込み）
+        const modal = document.getElementById("popupimg-modal");
+        document.getElementById("howto-popup-modal-code").textContent =
+            modal.outerHTML.replace(/ style="[^"]*"/g, "");
+
+        // 目次
+        document.querySelectorAll(".howto-item").forEach(function (item) {
+            const title = item.querySelector("h3").textContent;
+            $("#howto-index").append(`<li><a href="#${item.id}">${title}</a></li>`);
+        });
+
+        // pagination の実演（共通 js は非同期で読まれるので、読み込みを待つ）
+        (function renderPagination() {
+            if (typeof createPagination !== "function") {
+                setTimeout(renderPagination, 100);
+                return;
+            }
+            $("#howto-pagination-demo").html(createPagination(5, 10, 81, 100, 200));
+        })();
+    })();
+</script>
+
+
+<!-- popup-img: 実演の画像を作った後に読むため、ページ内 script より後に置く -->
 <div id="popupimg-modal">
     <span id="popupimg-modal-close">×</span>
     <img id="popupimg-modal-img">
