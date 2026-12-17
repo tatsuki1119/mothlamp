@@ -1,0 +1,9 @@
+/* filter: mothlamp の配色（構造は assets components/filter） */
+
+.filter-toggle {
+    background-color: #391515;
+}
+
+.filter-toggle.active {
+    background-color: rgb(137, 12, 12);
+}

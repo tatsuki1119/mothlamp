@@ -1,0 +1,82 @@
+/* official-link: 公式リンク一覧・メンバー色リンク */
+
+/* ##############################
+official link
+############################## */
+
+.official-link {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 2% 2%;
+}
+
+.official-link li {
+    list-style: none;
+}
+
+.official-link li::after {
+    /* 各liの直後にスラッシュを表示 */
+    content: "/";
+    color: #aaaaaa;
+    margin-left: 2px;
+    margin-right: 4px;
+}
+
+.official-link li:last-child::after {
+    /* 最後のliのスラッシュを非表示にする */
+    content: "";
+}
+
+.official-link .official-a {
+    color: #CFDFE6;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.official-link .official-a svg {
+    height: 20px;
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+#official-link .official-a svg {
+    fill: #CFDFE6;
+}
+
+.official-a:hover {
+    color: #83a3de !important;
+    transition: 0.2s;
+}
+
+.mona-link *,
+.mona-link *::after {
+    color: var(--color-mona) !important;
+    fill: var(--color-mona);
+}
+
+.miu-link *,
+.miu-link *::after {
+    color: var(--color-miu) !important;
+    fill: var(--color-miu);
+}
+
+.rinka-link *,
+.rinka-link *::after {
+    color: var(--color-rinka) !important;
+    fill: var(--color-rinka);
+}
+
+.hisui-link *,
+.hisui-link *::after {
+    color: var(--color-hisui) !important;
+    fill: var(--color-hisui);
+}
+
+.moka-link *,
+.moka-link *::after {
+    color: var(--color-moka) !important;
+    fill: var(--color-moka);
+}

@@ -1,0 +1,29 @@
+/* butterfly-list: 蝶アイコン付きリスト（js: butterfly-list） */
+
+/* ##############################
+butterfly list
+############################## */
+
+.butterfly-list {
+    list-style-type: none;
+    padding-left: 15px;
+}
+
+.butterfly-list li {
+    position: relative;
+}
+
+.butterfly-list li p {
+    margin-left: 30px;
+}
+
+.butterfly-list li svg {
+    fill: #CFDFE6;
+    height: 20px;
+    width: 20px;
+    vertical-align: middle;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}

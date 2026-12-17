@@ -39,25 +39,38 @@
     <!-- css reset -->
     <link rel="stylesheet" type="text/css" href="https://assets.mothlamp.info/reset_css/modern-css-reset.css" />
     <!-- ===== CSS ===== -->
-    <asset type="css" src="/css/base-20260119.css"></asset>
-    <asset type="css" src="/css/mothlamp-20251202.css"></asset>
-    <asset type="css" src="/css/glitch-animation-20250829.css"></asset>
-    <asset type="css" src="/css/pagination-20260821.css"></asset>
+    <!-- base: 全体の構造と共通配色 -->
+    <asset type="css" src="/css/base/layout-20261217.css"></asset>
+    <asset type="css" src="/css/base/theme-dark-20261217.css"></asset>
+    <!-- components: 機能ごとの部品（同名の js と組。使い方は /?p=how-to-use） -->
+    <asset type="css" src="/css/components/reload-20261217.css"></asset>
+    <asset type="css" src="/css/components/menu-20261217.css"></asset>
+    <asset type="css" src="/css/components/pwa-20261217.css"></asset>
+    <asset type="css" src="/css/components/loading-20261217.css"></asset>
+    <asset type="css" src="/css/components/popup-img-20261217.css"></asset>
+    <asset type="css" src="/css/components/media-flex-20261217.css"></asset>
+    <asset type="css" src="/css/components/para-20261217.css"></asset>
+    <asset type="css" src="/css/components/twitter-20261217.css"></asset>
+    <asset type="css" src="/css/components/protected-img-20261217.css"></asset>
+    <asset type="css" src="/css/components/visibility-control-20261217.css"></asset>
+    <asset type="css" src="/css/components/youtube-20261217.css"></asset>
+    <asset type="css" src="/css/components/filter-20261217.css"></asset>
+    <asset type="css" src="/css/components/pagination-20261217.css"></asset>
+    <asset type="css" src="/css/components/glitch-animation-20250829.css"></asset>
     <!-- ===== JavaScript ===== -->
-    <asset type="js" src="/js/page-loader-20261215.js"></asset>
-    <asset type="js" src="/js/loading-20261215.js"></asset>
-    <asset type="js" src="/js/load-contents-20250119.js"></asset>
-    <asset type="js" src="/js/menu-20240924.js"></asset>
-    <asset type="js" src="/js/para-20240209.js"></asset>
-    <asset type="js" src="/js/pwabuttons-20240209.js"></asset>
-    <!-- <asset type="js" src="/js/reload-20240326.js"></asset> -->
-    <asset type="js" src="/js/async-load-twitter-20250531.js"></asset>
-    <asset type="js" src="/js/async-load-youtube-20251202.js"></asset>
-    <asset type="js" src="/js/butterfly-list-20250531.js"></asset>
-    <asset type="js" src="/js/glitch-animation-20250531.js"></asset>
-    <asset type="js" src="/js/protected-img-20250531.js"></asset>
-    <asset type="js" src="/js/visibility-control-20250829.js"></asset>
-    <asset type="js" src="/js/pagination-20260821.js"></asset>
+    <asset type="js" src="/js/core/page-loader-20261215.js"></asset>
+    <asset type="js" src="/js/components/loading-20261215.js"></asset>
+    <asset type="js" src="/js/core/load-contents-20250119.js"></asset>
+    <asset type="js" src="/js/components/menu-20240924.js"></asset>
+    <asset type="js" src="/js/components/para-20240209.js"></asset>
+    <asset type="js" src="/js/components/pwa-20240209.js"></asset>
+    <!-- <asset type="js" src="/js/components/reload-20240326.js"></asset> -->
+    <asset type="js" src="/js/components/twitter-20250531.js"></asset>
+    <asset type="js" src="/js/components/youtube-20251202.js"></asset>
+    <asset type="js" src="/js/components/glitch-animation-20250531.js"></asset>
+    <asset type="js" src="/js/components/protected-img-20250531.js"></asset>
+    <asset type="js" src="/js/components/visibility-control-20250829.js"></asset>
+    <asset type="js" src="/js/components/pagination-20260821.js"></asset>
 
     <script>
         // assetを本番とローカルで切り替える
@@ -99,6 +112,19 @@
             });
         })();
     </script>
+
+    <!-- mothlamp 専用 css（デザイン。assets の css より後に読む） -->
+    <link rel="stylesheet" href="/static/css/base/theme-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/footer-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/link-btn-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/official-link-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/link-list-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/butterfly-list-20261217.css">
+    <link rel="stylesheet" href="/static/css/components/filter-20261217.css">
+    <link rel="stylesheet" href="/static/css/pages/phanart-20261217.css">
+    <link rel="stylesheet" href="/static/css/pages/donation-20261217.css">
+    <!-- mothlamp 専用 js -->
+    <script src="/static/js/components/butterfly-list-20250531.js"></script>
 
 
     <!-- favicon -->

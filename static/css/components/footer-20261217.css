@@ -1,0 +1,25 @@
+/* footer: フッターリンク */
+
+/* ##############################
+footer
+############################## */
+
+.footer-link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+
+    margin: 0 20px 10px 20px;
+    padding: 10px;
+    border: 1px solid #555555;
+    font-size: 0.8rem;
+}
+
+.footer-link a {
+    display: block;
+}
+
+.footer-link a:link,
+.footer-link a:visited {
+    color: #aaaaaa;
+}

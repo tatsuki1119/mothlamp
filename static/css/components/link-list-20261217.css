@@ -1,0 +1,85 @@
+/* link-list: リンク/お知らせ一覧 */
+
+/* ##############################
+list 
+############################## */
+
+.link-list,
+.notice-list {
+    margin: 0 2% 1% 2%;
+    padding: 0;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    /*IE,edge*/
+    scrollbar-width: none;
+    /*Firefox*/
+}
+
+.link-list::-webkit-scrollbar {
+    display: none;
+    /*Chrome,Safari*/
+}
+
+.link-list li,
+.notice-list li {
+    list-style: none;
+    border-bottom: solid 1px #ffffff;
+    padding: 1%;
+}
+
+/* .link-list li:last-child {
+    border-bottom: none;
+} */
+
+.link-list li:hover {
+    background-color: #ffffff33;
+    animation: hover 0.1s linear forwards;
+    transition: 0.2s;
+
+}
+
+.link-list svg,
+.notice-list svg {
+    fill: #CFDFE6;
+    height: 30px;
+    width: 30px;
+    vertical-align: bottom;
+    margin-right: 10px;
+}
+
+.link-list .media {
+    text-align: right;
+}
+
+.list-loading {
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 4% 0 2% 0;
+}
+
+.list-loading svg {
+    fill: #CFDFE6;
+    height: 50px;
+    width: 50px;
+    vertical-align: middle;
+}
+
+.link-list-a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.link-list-a:hover {
+    text-decoration: none;
+}
+
+/* ##############################
+notice
+############################## */
+
+.notice-div svg {
+    height: 30px;
+    width: 30px;
+    vertical-align: bottom;
+    margin-right: 10px;
+}

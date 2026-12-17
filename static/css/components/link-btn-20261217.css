@@ -1,0 +1,50 @@
+/* link-btn: リンクボタン（.local-link-a 含む） */
+
+.local-link-a {
+    display: block;
+    background-color: #CFDFE6;
+    color: #050406;
+    padding: 5px;
+    text-decoration: none;
+    width: 15vw;
+    margin-left: auto;
+    margin-left: auto;
+    max-width: 150px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.local-link-a:hover {
+    animation: hover 0.1s linear forwards;
+    background-color: #050406;
+    color: #fff;
+}
+
+/* ##############################
+link btn
+############################## */
+
+.link-btn-div {
+    margin: 3% 2% 1% 2%;
+}
+
+.link-btn-a {
+    display: block;
+    background-color: #CFDFE6;
+    color: #050406;
+    border: 1px solid #595959;
+    padding: 5px;
+    text-decoration: none;
+    width: 15vw;
+    margin-left: auto;
+    margin-left: auto;
+    max-width: 150px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.link-btn-a:hover {
+    animation: hover 0.1s linear forwards;
+    background-color: #050406;
+    color: #fff;
+}
