@@ -1,6 +1,17 @@
 <div id="page-title" style="display: none;">Web記事一覧 [誘蛾灯の導き]</div>
 <div id="page-description" style="display: none;">ファントムシータに関する公開記事へのリンクをまとめています。</div>
 
+<style>
+    /* ページ送り: 共通部品が付ける contents_block の枠・背景を消す */
+    #web-pagination-top .contents_block,
+    #web-pagination-bottom .contents_block {
+        margin: 15px 0 0 0;
+        padding: 0;
+        border: none;
+        background: none;
+    }
+</style>
+
 <div class="contents_block">
     <h1 class="glitch-text">Web記事一覧</h1>
     <hr class="hr-no-margin">
@@ -13,8 +24,10 @@
             <use href="#butterfly"></use>
         </svg>
     </div>
+    <div id="web-pagination-top"></div>
     <ul id="web" class="link-list">
     </ul>
+    <div id="web-pagination-bottom"></div>
 </div>
 
 <script>
@@ -31,10 +44,29 @@
             renderArticles(data);
         });
 
-        // 記事を描画する関数
+        // 記事を描画する関数（1 ページ PER_PAGE 件。ページは URL の ?page=、番号クリックで再読み込み）
+        const PER_PAGE = 20;
+
         function renderArticles(data) {
-            data.forEach(function (web) {
-                console.log(web);
+            const totalPages = Math.max(1, Math.ceil(data.length / PER_PAGE));
+            let currentPage = parseInt(new URLSearchParams(window.location.search).get("page"), 10) || 1;
+            currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+
+            const startIndex = (currentPage - 1) * PER_PAGE;
+            const pageItems = data.slice(startIndex, startIndex + PER_PAGE);
+
+            // 共通 js（createPagination）は非同期で読まれるので、読み込みを待つ
+            (function renderPagination() {
+                if (typeof createPagination !== "function") {
+                    setTimeout(renderPagination, 100);
+                    return;
+                }
+                const args = [currentPage, totalPages, startIndex + 1, startIndex + pageItems.length, data.length];
+                $('#web-pagination-top').html(createPagination(...args));
+                $('#web-pagination-bottom').html(createPagination(...args, true));
+            })();
+
+            pageItems.forEach(function (web) {
                 const listItem = `
                     <a href="${web.url}" target="_blank" class="link-list-a">
                         <li>
