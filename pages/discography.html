@@ -96,7 +96,7 @@ Discography（一覧・曲ページ共通）
 
 <script>
     $(function () {
-        // 曲ページの欄（表示順）。JSON の media.<key> に URL の配列を書く。{ "fc": URL } は FC 限定の案内文になる
+        // 曲ページの欄（表示順）。JSON の media.<key> に URL の配列を書く。{ "fc": URL, "title": 任意 } は FC 限定の案内文になる
         const SECTIONS = [
             { key: "lyrics", title: "Lyrics", type: "tweet" },
             { key: "mv", title: "Music Video" },
@@ -175,8 +175,9 @@ Discography（一覧・曲ページ共通）
         // ---------- 曲ページ ----------
         function renderItem(item, type) {
             if (item && typeof item === "object" && item.fc) {
+                const name = item.title ? `${esc(item.title)}<br>` : "";
                 return `
-    <p>FC限定コンテンツとして公開されています。<a href="${esc(item.fc)}">こちらをクリック</a>で移動します。</p>`;
+    <p>${name}FC限定コンテンツとして公開されています。<a href="${esc(item.fc)}">こちらをクリック</a>で移動します。</p>`;
             }
             if (type === "tweet") {
                 return `

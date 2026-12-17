@@ -140,7 +140,8 @@
                 ],
                 "behind": [
                     {
-                        "fc": "https://phantomsiita.com/movies/detail/31"
+                        "fc": "https://phantomsiita.com/movies/detail/31",
+                        "title": "『花喰み』(Music Video ー Behind The Scenes)"
                     }
                 ],
                 "other": [
@@ -179,7 +180,8 @@
                 ],
                 "behind": [
                     {
-                        "fc": "https://phantomsiita.com/movies/detail/32"
+                        "fc": "https://phantomsiita.com/movies/detail/32",
+                        "title": "『乙女心中』(Music Video ー Behind The Scenes)"
                     }
                 ],
                 "fancam": [
@@ -263,7 +265,8 @@
                 ],
                 "vocal": [
                     {
-                        "fc": "https://phantomsiita.com/movies/detail/29"
+                        "fc": "https://phantomsiita.com/movies/detail/29",
+                        "title": "『HANAGATAMI』（Vocal Recording – Behind The Scenes）"
                     }
                 ],
                 "behind": [
@@ -431,7 +434,11 @@
                 ],
                 "other": [
                     "https://youtu.be/q1kJKhC6clc",
-                    "https://youtu.be/EDI9sD5Tzho"
+                    "https://youtu.be/EDI9sD5Tzho",
+                    {
+                        "fc": "https://phantomsiita.com/movies/detail/72",
+                        "title": "エイプリルフール企画 「botばっか」シャッフルダンス！"
+                    }
                 ],
                 "shorts": [
                     "https://www.youtube.com/shorts/j9G0v4MA6iA",
@@ -590,6 +597,23 @@
                 ]
             }
         },
+        "meguru": {
+            "title": "輪廻る",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8f/cc/738fcceb-a1d0-2b1d-e6ae-4499ef820eb0/26UMGIM70031.rgb.jpg/1024x1024.jpg",
+            "release": "2026.06.24",
+            "credit": "作詞：SoichiroK 作曲：SoichiroK / Nozomu.S",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E8%BC%AA%E5%BB%BB%E3%82%8B/6775884924",
+            "media": {
+                "mv": [
+                    "https://youtu.be/wP3Q3gqu4j8",
+                    "https://youtu.be/UxZfOz6g2Ng"
+                ],
+                "vocal": [
+                    "https://youtu.be/9QuywLMUbtE"
+                ]
+            }
+        },
         "mermaid": {
             "title": "にんぎょひめのうた",
             "group": "singles",
@@ -599,7 +623,11 @@
             "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%AB%E3%82%93%E3%81%8E%E3%82%87%E3%81%B2%E3%82%81%E3%81%AE%E3%81%86%E3%81%9F/6798597750",
             "media": {
                 "mv": [
-                    "https://youtu.be/Z-N0frXwQE4"
+                    "https://youtu.be/Z-N0frXwQE4",
+                    {
+                        "fc": "https://phantomsiita.com/movies/detail/103",
+                        "title": "「にんぎょひめのうた」Director's Cut"
+                    }
                 ],
                 "live": [
                     "https://youtu.be/whAExFG-YJg"
@@ -657,10 +685,6 @@
                     "https://www.youtube.com/shorts/ZQf4ofyQpK4"
                 ]
             }
-        },
-        "meguru": {
-            "title": "輪廻る",
-            "list": false
         },
         "velvet-phantom": {
             "title": "Velvet Phantom",
