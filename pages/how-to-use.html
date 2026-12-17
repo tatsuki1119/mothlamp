@@ -177,19 +177,6 @@ $("#pagination-top").html(html);</pre>
     <div class="howto-demo" id="howto-pagination-demo"></div>
 </div>
 
-<div class="contents_block howto-item" id="howto-visibility">
-    <h3>visibility-control（ローカル限定表示）</h3>
-    <p>.local は自宅 LAN からのアクセス時だけ表示し、それ以外では削除する。.public はその逆側用（?mode=local で隠す）。本番で見ると下の実演の「local」は出ない。</p>
-    <ul class="howto-files">
-        <li>css: assets css/components/visibility-control（共通）</li>
-        <li>js: assets js/components/visibility-control（共通）</li>
-    </ul>
-    <template class="howto-src">
-<p class="public">public: 誰にでも表示</p>
-<p class="local">local: 自宅 LAN からのみ表示</p>
-    </template>
-</div>
-
 <div class="contents_block howto-item" id="howto-filter">
     <h3>filter（絞り込みボタン）</h3>
     <p>絞り込み用のトグルボタンの見た目。.active で ON 表示。押したときの動きはページ側の js で書く（例: schedule）。</p>
@@ -251,7 +238,7 @@ $("#pagination-top").html(html);</pre>
 
 <div class="contents_block howto-item" id="howto-link-btn">
     <h3>link-btn（リンクボタン）【mothlamp 専用】</h3>
-    <p>右寄せの小さなボタン。「すべて見る」などに使う。.local-link-a は .local と組み合わせてローカル限定のボタンにする。</p>
+    <p>右寄せの小さなボタン。「すべて見る」などに使う。</p>
     <ul class="howto-files">
         <li>css: mothlamp css/components/link-btn（共通）</li>
     </ul>
