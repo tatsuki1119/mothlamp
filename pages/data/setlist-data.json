@@ -1057,6 +1057,48 @@
             ]
         },
         {
+            "id": "maze-ep0-release-event",
+            "title": "『怪忌蝶寫眞集 Maze EP.0』発売記念イベント",
+            "sections": [
+                {
+                    "schedule": [
+                        "2025.12.21"
+                    ],
+                    "songs": [
+                        "<1部>",
+                        {
+                            "id": "hanagatami",
+                            "display": "HANAGATAMI（ピアノ伴奏）"
+                        },
+                        {
+                            "id": "zokuzoku",
+                            "display": "ゾクゾク（ピアノ伴奏）"
+                        },
+                        "<br>",
+                        "<2部>",
+                        {
+                            "id": "hanagatami",
+                            "display": "HANAGATAMI（ピアノ伴奏）"
+                        },
+                        {
+                            "id": "conflicting",
+                            "display": "乙女心中（ピアノ伴奏）"
+                        },
+                        "<br>",
+                        "<3部>",
+                        {
+                            "id": "hanagatami",
+                            "display": "HANAGATAMI（ピアノ伴奏）"
+                        },
+                        {
+                            "id": "devilish-girl",
+                            "display": "魔性少女（ピアノ伴奏）"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "hbc-idol-fes",
             "title": "Pococha presents HBCアイドル祭り2026 なまらめんこいアイドルWinter！",
             "sections": [
