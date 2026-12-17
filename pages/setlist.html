@@ -55,9 +55,14 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
 <script>
     $(function () {
 
-        $.getJSON("/pages/data/setlist-data.json", function (data) {
+        // 曲名は discography-data.json（曲 ID → title）から引く。公演ごとに表記が違う場合は setlist-data.json の display で上書き
+        $.when(
+            $.getJSON("/pages/data/setlist-data.json"),
+            $.getJSON("/pages/data/discography-data.json")
+        ).done(function (setlistRes, discographyRes) {
 
-            const songsMaster = data.songs;
+            const data = setlistRes[0];
+            const songsMaster = discographyRes[0].songs;
             const lives = data.lives;
 
             const index = $("#setlist-index");
@@ -100,7 +105,7 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
 
                             if (song.id && !songsMaster[song.id]) {
                                 console.error(
-                                    `setlist-data.json: 未定義の曲ID "${song.id}"`,
+                                    `setlist-data.json: 未定義の曲ID "${song.id}"（discography-data.json に未登録）`,
                                     {
                                         live: live.id,
                                         title: live.title,
@@ -111,10 +116,11 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
 
                             name =
                                 song.display ??
-                                songsMaster[song.id] ??
+                                songsMaster[song.id]?.title ??
                                 "";
 
-                            if (song.id) {
+                            // 曲ページがある曲（一覧に出す曲）だけリンクを付ける
+                            if (song.id && songsMaster[song.id] && songsMaster[song.id].list !== false) {
                                 hasId = true;
                                 songId = song.id;
                             }
@@ -125,7 +131,7 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
                                 <li>
                                     <p>
                                         ${name}
-                                        <a href="?p=discography.${songId}">
+                                        <a href="?p=discography&s=${songId}">
                                             <img src="https://assets.mothlamp.info/icon/note.png" alt="note" class="music_link_img">
                                         </a>
                                     </p>

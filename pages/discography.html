@@ -1,11 +1,12 @@
+<!--
+Discography（一覧・曲ページ共通）
+  一覧:     /?p=discography
+  曲ページ: /?p=discography&s=<曲ID>
+  データ:   /pages/data/discography-data.json（曲の追加・更新はここだけ。setlist も曲名を参照する）
+  旧 URL /?p=discography.<曲ID> は 404.html で新 URL へ転送
+-->
 <div id="page-title" style="display: none;">Discography [誘蛾灯の導き]</div>
 <div id="page-description" style="display: none;">Discography
-</div>
-
-<div class="contents_block">
-    <h1 class="glitch-text">
-        Discography
-    </h1>
 </div>
 
 <style>
@@ -90,157 +91,195 @@
     }
 </style>
 
-<div class="contents_block">
-    <h2>少女の日の思い出</h2>
-    <div style="position:relative;">
-        <div class="protected-img-wrapper">
-            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/8d/23/9b8d2388-05a2-3f1e-5c4d-6a2f0a05a0b6/24UM1IM08291.rgb.jpg/1024x1024.jpg"
-                alt="artwork" id="artwork" class="protected-img"
-                style="max-width: 60%; max-height: 50vh; margin: auto;">
-        </div>
-
-        <p><a href="https://music.apple.com/jp/album/girlhood-memories/1774402354"
-                style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>
-    </div>
-
-    <div class="discography-wrapper">
-
-        <div class="discography-container">
-            <a href="/?p=discography.otomodachi" class="discography-a">
-                <p class="discography-name">おともだち</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/ed/43/20ed43aa-ddf9-acf0-addc-a7eaab245c89/24UMGIM67840.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.just-wanna-xxxx-with-you" class="discography-a">
-                <p class="discography-name">キミと××××したいだけ</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/22/3c/22223c08-935b-da2d-bd95-fe9ac3c87599/24UMGIM79573.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.devilish-girl" class="discography-a">
-                <p class="discography-name">魔性少女</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/40/e8/a740e861-71f8-43ce-f024-cc6a1dc1de32/24UMGIM86561.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.hanabami" class="discography-a">
-                <p class="discography-name">花喰み</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/a9/d0/d4a9d0e3-8cd6-4f89-b1b0-9f4e175c9a97/24UMGIM96127.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.conflicting" class="discography-a">
-                <p class="discography-name">乙女心中</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/f8/93/e7f8936d-9b5d-5763-044e-b7bd86fd37ea/24UM1IM05541.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.zokuzoku" class="discography-a">
-                <p class="discography-name">ゾクゾク</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/e5/10/cbe51025-29d0-bf7a-4f73-3d7b8dc28e2b/24UM1IM08729.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.hanagatami" class="discography-a">
-                <p class="discography-name">HANAGATAMI</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/8d/23/9b8d2388-05a2-3f1e-5c4d-6a2f0a05a0b6/24UM1IM08291.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-    </div>
-
-</div>
-
-<div class="contents_block">
-    <div class="discography-wrapper">
-
-        <div class="discography-container">
-            <a href="/?p=discography.sukikirai" class="discography-a">
-                <p class="discography-name">すき、きらい</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/a2/98/68a29818-04c6-c819-6b54-7e472b5fef3e/25UMGIM54539.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.sokkuri" class="discography-a">
-                <p class="discography-name">そっくりさん</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/f3/2d/4ef32d36-1edc-0522-6672-2efb94f628cb/25UMGIM79877.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.noah" class="discography-a">
-                <p class="discography-name">ノア(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/a9/7b/afa97bba-9bd6-8787-96a4-1a3d818c0e38/25UM1IM03711.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.botbakka" class="discography-a">
-                <p class="discography-name">botばっか(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/00/90/6000907c-af96-ba96-5c58-ec5aa32274d5/25UM1IM69742.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.barairo" class="discography-a">
-                <p class="discography-name">薔薇色の月(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/87/56/4f875644-4633-7080-31d1-a9ca916abc6d/26UMGIM00404.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.mo-ii-kai" class="discography-a">
-                <p class="discography-name">もーいーかい?(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/63/29/cf63296e-9ce7-44b6-0c54-7e3a98a4c480/26UMGIM34132.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.horror-queen" class="discography-a">
-                <p class="discography-name">ホラークイーン(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8f/cc/738fcceb-a1d0-2b1d-e6ae-4499ef820eb0/26UMGIM70031.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.mermaid" class="discography-a">
-                <p class="discography-name">にんぎょひめのうた(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/d2/e3/a7d2e3b0-8823-a000-aa28-96c76d858ec9/26UMGIM94003.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-        <div class="discography-container">
-            <a href="/?p=discography.sweetpea" class="discography-a">
-                <p class="discography-name">スイートピー(準備中)</p>
-                <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/2e/d6/cf2ed615-efd4-49f4-ff46-bfb6cad0fd11/26UM1IM19565.rgb.jpg/1024x1024.jpg"
-                    alt="" class="discography-img">
-            </a>
-        </div>
-
-    </div>
-</div>
+<div id="discography-main"></div>
 
 <div class="load-content" data-loadfile="/pages/parts/official-copyright"></div>
+
+<script>
+    $(function () {
+        // 曲ページの欄（表示順）。JSON の media.<key> に URL の配列を書く。{ "fc": URL } は FC 限定の案内文になる
+        const SECTIONS = [
+            { key: "lyrics", title: "Lyrics", type: "tweet" },
+            { key: "mv", title: "Music Video" },
+            { key: "live", title: "Live Video" },
+            { key: "vocal", title: "Vocal Recording" },
+            { key: "dance", title: "Dance Performance" },
+            { key: "behind", title: "MV Behind the scenes" },
+            { key: "other", title: "Other" },
+            { key: "shorts", title: "Shorts", type: "shorts" },
+            { key: "fancam", title: "Fancam" }
+        ];
+        const SITE = " [誘蛾灯の導き]";
+        const $main = $("#discography-main");
+
+        function esc(s) {
+            return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        }
+
+        function setMeta(title, description) {
+            document.title = title;
+            $('meta[property="og:title"], meta[name="twitter:title"]').attr("content", title);
+            $('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').attr("content", description);
+        }
+
+        function isReady(song) {
+            return !!song.release;
+        }
+
+        function backLink() {
+            return `
+<div class="contents_block contents_block_has_a">
+    <a class="contents_block_a" href="/?p=discography"></a>
+    <p>Discography 一覧へ</p>
+</div>`;
+        }
+
+        // ---------- 一覧 ----------
+        function renderList(data) {
+            let html = `
+<div class="contents_block">
+    <h1 class="glitch-text">Discography</h1>
+</div>`;
+            data.groups.forEach(function (group) {
+                const cards = Object.entries(data.songs)
+                    .filter(([id, song]) => song.list !== false && song.group === group.id)
+                    .map(([id, song]) => `
+        <div class="discography-container">
+            <a href="/?p=discography&s=${encodeURIComponent(id)}" class="discography-a">
+                <p class="discography-name">${esc(song.title)}${isReady(song) ? "" : "(準備中)"}</p>
+                <img src="${esc(song.artwork)}" alt="" class="discography-img">
+            </a>
+        </div>`).join("");
+                if (!cards) return;
+
+                let head = "";
+                if (group.title) {
+                    head = `
+    <h2>${esc(group.title)}</h2>
+    <div style="position:relative;">
+        <div class="protected-img-wrapper">
+            <img src="${esc(group.artwork)}" alt="artwork" class="protected-img"
+                style="max-width: 60%; max-height: 50vh; margin: auto;">
+        </div>
+        ${group.link ? `<p><a href="${esc(group.link)}" style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>` : ""}
+    </div>`;
+                }
+                html += `
+<div class="contents_block">${head}
+    <div class="discography-wrapper">${cards}
+    </div>
+</div>`;
+            });
+            $main.html(html);
+        }
+
+        // ---------- 曲ページ ----------
+        function renderItem(item, type) {
+            if (item && typeof item === "object" && item.fc) {
+                return `
+    <p>FC限定コンテンツとして公開されています。<a href="${esc(item.fc)}">こちらをクリック</a>で移動します。</p>`;
+            }
+            if (type === "tweet") {
+                return `
+        <div class="tweet-container">
+            <a class="twitter-tweet-data" href="${esc(item)}"></a>
+        </div>`;
+            }
+            if (type === "shorts") {
+                return `
+        <div class="yt-flex-container yt-container">
+            <a class="yt-shorts-data" href="${esc(item)}"></a>
+        </div>`;
+            }
+            return `
+    <div class="yt-container">
+        <a class="yt-video-data" href="${esc(item)}"></a>
+    </div>`;
+        }
+
+        function renderSection(sec, items) {
+            if (!items || !items.length) return "";
+            const body = items.map(item => renderItem(item, sec.type)).join("");
+            if (sec.type === "tweet") {
+                return `
+<div class="contents_block">
+    <details>
+        <summary>
+            <h3 class="glitch-text" style="display: inline-block;">${sec.title}</h3>
+        </summary>${body}
+    </details>
+</div>`;
+            }
+            if (sec.type === "shorts") {
+                return `
+<div class="contents_block">
+    <h3 class="glitch-text">${sec.title}</h3>
+    <div class="yt-flex-wrapper">${body}
+    </div>
+</div>`;
+            }
+            return `
+<div class="contents_block">
+    <h3 class="glitch-text">${sec.title}</h3>${body}
+</div>`;
+        }
+
+        function renderSong(song) {
+            const media = song.media || {};
+            let html = `
+<div class="contents_block">
+    ${song.artwork ? `<div class="protected-img-wrapper">
+        <img src="${esc(song.artwork)}" alt="artwork" id="artwork" class="protected-img" style="max-height: 50vh; margin: auto;">
+    </div>` : ""}
+    <h1 class="glitch-text">${esc(song.title)}</h1>`;
+            if (isReady(song)) {
+                html += `
+    <p>${esc(song.release)}</p>
+    <p>${esc(song.credit)}</p>`;
+                if (song.appleMusic) {
+                    html += `
+    <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175"
+        style="width:100%;overflow:hidden;border-radius:10px;"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+        src="${esc(song.appleMusic)}"></iframe>`;
+                }
+                html += `
+</div>`;
+                SECTIONS.forEach(function (sec) {
+                    html += renderSection(sec, media[sec.key]);
+                });
+            } else {
+                html += `
+    <p>準備中...</p>
+</div>`;
+            }
+            $main.html(html + backLink());
+            setMeta(song.title + SITE, song.title);
+        }
+
+        function renderNotFound(id) {
+            $main.html(`
+<div class="contents_block">
+    <h1 class="glitch-text">Not Found</h1>
+    <p>曲「${esc(id)}」は見つかりませんでした。</p>
+</div>` + backLink());
+            setMeta("Not Found" + SITE, "Discography");
+        }
+
+        // ---------- 分岐 ----------
+        const songId = new URLSearchParams(window.location.search).get("s");
+
+        $.getJSON("/pages/data/discography-data.json?nocache=" + Date.now(), function (data) {
+            if (!songId) {
+                renderList(data);
+                return;
+            }
+            const song = data.songs[songId];
+            if (song && song.list !== false) {
+                renderSong(song);
+            } else {
+                renderNotFound(songId);
+            }
+        });
+    });
+</script>

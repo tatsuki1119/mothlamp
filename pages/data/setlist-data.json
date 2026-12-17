@@ -1,29 +1,4 @@
 {
-    "songs": {
-        "otomodachi": "おともだち",
-        "just-wanna-xxxx-with-you": "キミと××××したいだけ",
-        "devilish-girl": "魔性少女",
-        "hanabami": "花喰み",
-        "conflicting": "乙女心中",
-        "zokuzoku": "ゾクゾク",
-        "hanagatami": "HANAGATAMI",
-        "sukikirai": "すき、きらい",
-        "sokkuri": "そっくりさん",
-        "noah": "ノア",
-        "botbakka": "botばっか",
-        "barairo": "薔薇色の月",
-        "mo-ii-kai": "もーいーかい？",
-        "horror-queen": "ホラークイーン",
-        "meguru": "輪廻る",
-        "mermaid": "にんぎょひめのうた",
-        "sweetpea": "スイートピー",
-        "velvet-phantom": "Velvet Phantom",
-        "mona-solo": "私だけしか愛せないビョーキ",
-        "miu-solo": "わたしかくれんぼ",
-        "rinka-solo": "どうしよう！",
-        "moka-solo": "逝人に咲く",
-        "": ""
-    },
     "lives": [
         {
             "id": "ado-monayoko",
@@ -1749,7 +1724,7 @@
                             "id": "sokkuri"
                         },
                         {
-                            "id": "moka-solo",
+                            "id": "miu-solo",
                             "display": "<新曲> わたしかくれんぼ / <span style=\"color: var(--color-miu);\">美雨</span>"
                         },
                         {

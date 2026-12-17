@@ -1,0 +1,459 @@
+{
+    "groups": [
+        {
+            "id": "girlhood-memories",
+            "title": "少女の日の思い出",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/8d/23/9b8d2388-05a2-3f1e-5c4d-6a2f0a05a0b6/24UM1IM08291.rgb.jpg/1024x1024.jpg",
+            "link": "https://music.apple.com/jp/album/girlhood-memories/1774402354"
+        },
+        {
+            "id": "singles",
+            "title": ""
+        }
+    ],
+    "songs": {
+        "otomodachi": {
+            "title": "おともだち",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/ed/43/20ed43aa-ddf9-acf0-addc-a7eaab245c89/24UMGIM67840.rgb.jpg/1024x1024.jpg",
+            "release": "2024.06.26",
+            "credit": "作詞・作曲・編曲：小春（チャラン・ポ・ランタン）",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%8A%E3%81%A8%E3%82%82%E3%81%A0%E3%81%A1/1753635665",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1805906348401377459",
+                    "https://x.com/PhantomSiita/status/1813453636430954953"
+                ],
+                "mv": [
+                    "https://youtu.be/jMsbCJ6NFS0",
+                    "https://youtu.be/mpmQtQOa7w0"
+                ],
+                "live": [
+                    "https://youtu.be/aNxf4F76vNc"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/oN0AbYYfbTc",
+                    "https://www.youtube.com/shorts/AN-eBByLzBU",
+                    "https://www.youtube.com/shorts/gAQR28yhNck",
+                    "https://www.youtube.com/shorts/MEYFF-AB35U",
+                    "https://www.youtube.com/shorts/OPFM2XTsmeE",
+                    "https://www.youtube.com/shorts/dyuXOKDUKC8",
+                    "https://www.youtube.com/shorts/DqDWULgL9uc",
+                    "https://www.youtube.com/shorts/kk7A_hJIYZw",
+                    "https://www.youtube.com/shorts/_8WasVHg38U"
+                ],
+                "fancam": [
+                    "https://youtu.be/R-ob4dKO8Oo",
+                    "https://youtu.be/xTKK4Amseew",
+                    "https://youtu.be/xb_t3jlEZtY",
+                    "https://youtu.be/B4BoZ556gik",
+                    "https://youtu.be/hg_wFUQjyqE",
+                    "https://youtu.be/dbqbsHL53TY",
+                    "https://youtu.be/Cn9-aWL7Ogw"
+                ]
+            }
+        },
+        "just-wanna-xxxx-with-you": {
+            "title": "キミと××××したいだけ",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/22/3c/22223c08-935b-da2d-bd95-fe9ac3c87599/24UMGIM79573.rgb.jpg/1024x1024.jpg",
+            "release": "2024.07.31",
+            "credit": "作詞・作曲・編曲：きくお",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%82%AD%E3%83%9F%E3%81%A8-%E3%81%97%E3%81%9F%E3%81%84%E3%81%A0%E3%81%91/1759198175",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1818594959291040025"
+                ],
+                "mv": [
+                    "https://youtu.be/wRQ7TpV0JSA"
+                ],
+                "live": [
+                    "https://youtu.be/11knB_QDt7A"
+                ],
+                "vocal": [
+                    "https://youtu.be/uxU5Yj8KzWk"
+                ],
+                "dance": [
+                    "https://youtu.be/f6TSxmQdQko"
+                ],
+                "other": [
+                    "https://youtu.be/Wx6XsCjkL9A"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/uKGBlHN6RkA",
+                    "https://www.youtube.com/shorts/c09N_gGmUeY"
+                ],
+                "fancam": [
+                    "https://youtu.be/rXkofpX7Uh4",
+                    "https://youtu.be/hC_4-p9KCtY",
+                    "https://youtu.be/HO5EC3Spi8Q",
+                    "https://youtu.be/g_czuX3uBq4",
+                    "https://youtu.be/1IYXhyALhoA",
+                    "https://youtu.be/HTt6NwceqJw"
+                ]
+            }
+        },
+        "devilish-girl": {
+            "title": "魔性少女",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/40/e8/a740e861-71f8-43ce-f024-cc6a1dc1de32/24UMGIM86561.rgb.jpg/1024x1024.jpg",
+            "release": "2024.08.28",
+            "credit": "作詞・作曲・編曲：なきそ",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E9%AD%94%E6%80%A7%E5%B0%91%E5%A5%B3/1764515271",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1828628578579169339"
+                ],
+                "mv": [
+                    "https://youtu.be/HvScug2tmfA"
+                ],
+                "vocal": [
+                    "https://youtu.be/bQRhu6eLkNs"
+                ],
+                "dance": [
+                    "https://youtu.be/f6TSxmQdQko"
+                ],
+                "other": [
+                    "https://youtu.be/Wx6XsCjkL9A"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/fbrm9QCBcbg",
+                    "https://www.youtube.com/shorts/A38Zkmx-8SQ"
+                ],
+                "fancam": [
+                    "https://youtu.be/y5UkwsZc4DU",
+                    "https://youtu.be/14t8aEKb_JA",
+                    "https://youtu.be/92M7TeTCP-M"
+                ]
+            }
+        },
+        "hanabami": {
+            "title": "花喰み",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/a9/d0/d4a9d0e3-8cd6-4f89-b1b0-9f4e175c9a97/24UMGIM96127.rgb.jpg/1024x1024.jpg",
+            "release": "2024.09.27",
+            "credit": "作詞・作曲・編曲：ユリイ・カノン",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E8%8A%B1%E5%96%B0%E3%81%BF/1769146428",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1839968302308962561"
+                ],
+                "mv": [
+                    "https://youtu.be/SaN-bqqMGr4"
+                ],
+                "vocal": [
+                    "https://youtu.be/agtU1kl8GQE"
+                ],
+                "behind": [
+                    {
+                        "fc": "https://phantomsiita.com/movies/detail/31"
+                    }
+                ],
+                "other": [
+                    "https://youtu.be/fMLxeFGk00E",
+                    "https://youtu.be/vbbwz6YLDGI",
+                    "https://youtu.be/eWNJSnIrUQY",
+                    "https://youtu.be/alXrx00vtMo",
+                    "https://youtu.be/Fomsho6KvKM"
+                ],
+                "fancam": [
+                    "https://youtu.be/KMv9Io_r2Do",
+                    "https://youtu.be/YfbAIOXHIMY",
+                    "https://youtu.be/oGRRcRU3nJU",
+                    "https://youtu.be/zp7qFQNI6Oc",
+                    "https://youtu.be/YVG9LideCRk",
+                    "https://youtu.be/_s1YZbtH9LA"
+                ]
+            }
+        },
+        "conflicting": {
+            "title": "乙女心中",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/f8/93/e7f8936d-9b5d-5763-044e-b7bd86fd37ea/24UM1IM05541.rgb.jpg/1024x1024.jpg",
+            "release": "2024.10.10",
+            "credit": "作詞・作曲・編曲：楽園市街",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E4%B9%99%E5%A5%B3%E5%BF%83%E4%B8%AD/1772269673",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1844679345430057074"
+                ],
+                "mv": [
+                    "https://youtu.be/zGTIPZuaoy4"
+                ],
+                "vocal": [
+                    "https://youtu.be/byO4h_kE-5M"
+                ],
+                "behind": [
+                    {
+                        "fc": "https://phantomsiita.com/movies/detail/32"
+                    }
+                ],
+                "fancam": [
+                    "https://youtu.be/GY65MCi6sRs",
+                    "https://youtu.be/jvDB4nLRyrU",
+                    "https://youtu.be/2tn6Ct5pv00",
+                    "https://youtu.be/AbQk2le1Kdw"
+                ]
+            }
+        },
+        "zokuzoku": {
+            "title": "ゾクゾク",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/e5/10/cbe51025-29d0-bf7a-4f73-3d7b8dc28e2b/24UM1IM08729.rgb.jpg/1024x1024.jpg",
+            "release": "2024.10.25",
+            "credit": "作詞・作曲・編曲：Teniwoha",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF/1773928384",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1850115155532677206"
+                ],
+                "mv": [
+                    "https://youtu.be/H-1oG5U0NAo"
+                ],
+                "live": [
+                    "https://youtu.be/_7Oqp6WtU5U",
+                    "https://youtu.be/2Ye1gXoTDQs"
+                ],
+                "vocal": [
+                    "https://youtu.be/sahIzIUH9cs"
+                ],
+                "dance": [
+                    "https://youtu.be/4KZLlElUGRA"
+                ],
+                "behind": [
+                    "https://youtu.be/i6Unox3Ly-k"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/oTrhqYvpa84",
+                    "https://www.youtube.com/shorts/aHiuoPXHDR4",
+                    "https://www.youtube.com/shorts/r7xcYl5Ns64",
+                    "https://www.youtube.com/shorts/2QiA_dCaoHw",
+                    "https://www.youtube.com/shorts/n6zpL_mXG98",
+                    "https://www.youtube.com/shorts/oif9uYmnolw",
+                    "https://www.youtube.com/shorts/Ielf2lnNNpg",
+                    "https://www.youtube.com/shorts/anrB_W0gkSc",
+                    "https://www.youtube.com/shorts/GJ6q9tP8AEE",
+                    "https://www.youtube.com/shorts/7O2LVTKEu_4",
+                    "https://www.youtube.com/shorts/J6MTtgUGiVk",
+                    "https://www.youtube.com/shorts/FtWvG3F_6FQ",
+                    "https://www.youtube.com/shorts/8pm5KndGbTs",
+                    "https://www.youtube.com/shorts/CvhWvIU4ScA",
+                    "https://www.youtube.com/shorts/Eb0MKkjDADY",
+                    "https://www.youtube.com/shorts/3pOdiRrIuKY",
+                    "https://www.youtube.com/shorts/hVJ9yGrg9bo",
+                    "https://www.youtube.com/shorts/QpRMG2RXwtQ",
+                    "https://www.youtube.com/shorts/KGs-p7SmLj4"
+                ],
+                "fancam": [
+                    "https://youtu.be/siDa-7gVaTc",
+                    "https://youtu.be/zHMOw5mQQGU",
+                    "https://youtu.be/h3XHuAtOKtA",
+                    "https://youtu.be/gp-2jEOvJR0",
+                    "https://youtu.be/4RQmXGQn7LE"
+                ]
+            }
+        },
+        "hanagatami": {
+            "title": "HANAGATAMI",
+            "group": "girlhood-memories",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/8d/23/9b8d2388-05a2-3f1e-5c4d-6a2f0a05a0b6/24UM1IM08291.rgb.jpg/1024x1024.jpg",
+            "release": "2024.10.30",
+            "credit": "作曲・編曲：bermei.inazawa 作詞：interface",
+            "appleMusic": "https://embed.music.apple.com/jp/song/hanagatami/1774402431",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1876473590339834145"
+                ],
+                "mv": [
+                    "https://youtu.be/npygsyQAjNk"
+                ],
+                "vocal": [
+                    {
+                        "fc": "https://phantomsiita.com/movies/detail/29"
+                    }
+                ],
+                "behind": [
+                    "https://youtu.be/Ot5ZuD3DLY4"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/yFZ16hCzZoA"
+                ],
+                "fancam": [
+                    "https://youtu.be/sau1i4MFK4w",
+                    "https://youtu.be/L5-oiEijHKg",
+                    "https://youtu.be/805gSg4ce8M"
+                ]
+            }
+        },
+        "sukikirai": {
+            "title": "すき、きらい",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/a2/98/68a29818-04c6-c819-6b54-7e472b5fef3e/25UMGIM54539.rgb.jpg/1024x1024.jpg",
+            "release": "2025.05.09",
+            "credit": "作詞・作曲・編曲：小春（チャラン・ポ・ランタン）",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%99%E3%81%8D-%E3%81%8D%E3%82%89%E3%81%84/1808603894",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1921143182177562912"
+                ],
+                "mv": [
+                    "https://youtu.be/YDNMQiwTQn0"
+                ],
+                "live": [
+                    "https://youtu.be/kFCt5Kgc394"
+                ],
+                "vocal": [
+                    "https://youtu.be/oEwGYANO8As"
+                ],
+                "dance": [
+                    "https://youtu.be/bMWXyN9VATU"
+                ],
+                "behind": [
+                    "https://youtu.be/_mRGDiMZJDM"
+                ],
+                "shorts": [
+                    "https://youtube.com/shorts/X4QVUT0kTLo",
+                    "https://youtube.com/shorts/W70SF2tbazQ",
+                    "https://youtube.com/shorts/ifQAL5CDPNs",
+                    "https://youtube.com/shorts/8q5EwF0ZHtY",
+                    "https://youtube.com/shorts/Sg2Tj8u5WpY",
+                    "https://youtube.com/shorts/GEazp3a6WTM",
+                    "https://youtube.com/shorts/bRMoWkTZLuE",
+                    "https://youtube.com/shorts/cwyzZJgx9wU",
+                    "https://youtube.com/shorts/W31jKeXsrrg",
+                    "https://www.youtube.com/shorts/PI99ngQCHvY",
+                    "https://www.youtube.com/shorts/nR0OYAw5t14",
+                    "https://www.youtube.com/shorts/vA_HG9cABKo",
+                    "https://www.youtube.com/shorts/uTqq92RtVfA",
+                    "https://www.youtube.com/shorts/h3FBN2VqNBU",
+                    "https://www.youtube.com/shorts/InShbSB2qE4",
+                    "https://www.youtube.com/shorts/OLU-hvd-Mlo",
+                    "https://www.youtube.com/shorts/G3CLv1rA-TU",
+                    "https://www.youtube.com/shorts/uyXXt77eJWs",
+                    "https://www.youtube.com/shorts/sDSu59vlraQ",
+                    "https://www.youtube.com/shorts/evxsSwraHII",
+                    "https://www.youtube.com/shorts/K2Qb5esp_kg",
+                    "https://www.youtube.com/shorts/zB6EDBhapJ8",
+                    "https://www.youtube.com/shorts/XL0wspBAhuw",
+                    "https://www.youtube.com/shorts/3KgVbsGYKx0",
+                    "https://www.youtube.com/shorts/bCixzTaiFVY",
+                    "https://www.youtube.com/shorts/304dmgWOMh4",
+                    "https://www.youtube.com/shorts/GximKDqBSRI"
+                ],
+                "fancam": [
+                    "https://youtu.be/6_GHVD52_8o",
+                    "https://youtu.be/ZP752HZTkYQ",
+                    "https://youtu.be/e7WxKElblz0",
+                    "https://youtu.be/vDIVy_avQ6g",
+                    "https://youtu.be/0eOCqGKTY80",
+                    "https://youtu.be/YU2SmGJ7yjA",
+                    "https://youtu.be/jMJkj7MRsls",
+                    "https://youtu.be/viKGQ31O0ho",
+                    "https://youtu.be/99ajP8zz4j0",
+                    "https://youtu.be/UU_PKm59_iU",
+                    "https://youtu.be/VAKP-NU7O94"
+                ]
+            }
+        },
+        "sokkuri": {
+            "title": "そっくりさん",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/f3/2d/4ef32d36-1edc-0522-6672-2efb94f628cb/25UMGIM79877.rgb.jpg/1024x1024.jpg",
+            "release": "2025.07.09",
+            "credit": "作詞・作曲・編曲：是",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%9D%E3%81%A3%E3%81%8F%E3%82%8A%E3%81%95%E3%82%93/1822769619",
+            "media": {
+                "mv": [
+                    "https://youtu.be/1aay0FuU_98"
+                ],
+                "dance": [
+                    "https://youtu.be/uzqdav9xx9Q"
+                ],
+                "fancam": [
+                    "https://youtu.be/mwSIgmqabJI",
+                    "https://youtu.be/Xt1WG9Gtigg"
+                ]
+            }
+        },
+        "noah": {
+            "title": "ノア",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/a9/7b/afa97bba-9bd6-8787-96a4-1a3d818c0e38/25UM1IM03711.rgb.jpg/1024x1024.jpg",
+            "release": "2025.08.25",
+            "credit": "作詞・作曲・編曲：柊キライ",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%83%8E%E3%82%A2/1834564847",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1959233792297808334",
+                    "https://x.com/PhantomSiita/status/1960286127560036370"
+                ],
+                "mv": [
+                    "https://youtu.be/OY_NYjdTPhA"
+                ],
+                "vocal": [
+                    "https://youtu.be/no6FYjG1KwM"
+                ],
+                "behind": [
+                    "https://youtu.be/nerdL7tKb1g"
+                ],
+                "other": [
+                    "https://youtu.be/5UVPt3Fzw-k"
+                ]
+            }
+        },
+        "botbakka": {
+            "title": "botばっか",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/00/90/6000907c-af96-ba96-5c58-ec5aa32274d5/25UM1IM69742.rgb.jpg/1024x1024.jpg"
+        },
+        "barairo": {
+            "title": "薔薇色の月",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/87/56/4f875644-4633-7080-31d1-a9ca916abc6d/26UMGIM00404.rgb.jpg/1024x1024.jpg"
+        },
+        "mo-ii-kai": {
+            "title": "もーいーかい？",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/63/29/cf63296e-9ce7-44b6-0c54-7e3a98a4c480/26UMGIM34132.rgb.jpg/1024x1024.jpg"
+        },
+        "horror-queen": {
+            "title": "ホラークイーン",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8f/cc/738fcceb-a1d0-2b1d-e6ae-4499ef820eb0/26UMGIM70031.rgb.jpg/1024x1024.jpg"
+        },
+        "mermaid": {
+            "title": "にんぎょひめのうた",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/d2/e3/a7d2e3b0-8823-a000-aa28-96c76d858ec9/26UMGIM94003.rgb.jpg/1024x1024.jpg"
+        },
+        "sweetpea": {
+            "title": "スイートピー",
+            "group": "singles",
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/2e/d6/cf2ed615-efd4-49f4-ff46-bfb6cad0fd11/26UM1IM19565.rgb.jpg/1024x1024.jpg"
+        },
+        "meguru": {
+            "title": "輪廻る",
+            "list": false
+        },
+        "velvet-phantom": {
+            "title": "Velvet Phantom",
+            "list": false
+        },
+        "mona-solo": {
+            "title": "私だけしか愛せないビョーキ",
+            "list": false
+        },
+        "miu-solo": {
+            "title": "わたしかくれんぼ",
+            "list": false
+        },
+        "rinka-solo": {
+            "title": "どうしよう！",
+            "list": false
+        },
+        "moka-solo": {
+            "title": "逝人に咲く",
+            "list": false
+        }
+    }
+}
