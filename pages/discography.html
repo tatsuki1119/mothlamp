@@ -205,7 +205,7 @@ Discography（一覧・曲ページ共通）
 </div>
 <div class="contents_block contents_block_has_a">
     <a class="contents_block_a" href="/?p=song-stats"></a>
-    <p>全曲の披露統計</p>
+    <p>楽曲データ（全曲の披露回数）</p>
 </div>`;
             data.groups.forEach(function (group) {
                 const cards = Object.entries(data.songs)
@@ -324,7 +324,7 @@ Discography（一覧・曲ページ共通）
         <ul class="butterfly-list song-stats-list">${items}
         </ul>
     </details>
-    <p><a href="/?p=song-stats">全曲の披露統計へ</a></p>
+    <p><a href="/?p=song-stats">楽曲データ（全曲）へ</a></p>
 </div>`;
             return html;
         }
