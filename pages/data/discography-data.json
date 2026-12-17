@@ -110,12 +110,6 @@
                 "vocal": [
                     "https://youtu.be/bQRhu6eLkNs"
                 ],
-                "dance": [
-                    "https://youtu.be/f6TSxmQdQko"
-                ],
-                "other": [
-                    "https://youtu.be/Wx6XsCjkL9A"
-                ],
                 "shorts": [
                     "https://www.youtube.com/shorts/fbrm9QCBcbg",
                     "https://www.youtube.com/shorts/A38Zkmx-8SQ"
@@ -294,6 +288,7 @@
             "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%99%E3%81%8D-%E3%81%8D%E3%82%89%E3%81%84/1808603894",
             "media": {
                 "lyrics": [
+                    "https://x.com/PhantomSiita/status/1920448959442731190",
                     "https://x.com/PhantomSiita/status/1921143182177562912"
                 ],
                 "mv": [
@@ -390,8 +385,14 @@
                 "mv": [
                     "https://youtu.be/OY_NYjdTPhA"
                 ],
+                "live": [
+                    "https://youtu.be/vhjkg-zF9NQ"
+                ],
                 "vocal": [
                     "https://youtu.be/no6FYjG1KwM"
+                ],
+                "dance": [
+                    "https://youtu.be/z6ICbN4szSY"
                 ],
                 "behind": [
                     "https://youtu.be/nerdL7tKb1g"
@@ -404,32 +405,258 @@
         "botbakka": {
             "title": "botばっか",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/00/90/6000907c-af96-ba96-5c58-ec5aa32274d5/25UM1IM69742.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/00/90/6000907c-af96-ba96-5c58-ec5aa32274d5/25UM1IM69742.rgb.jpg/1024x1024.jpg",
+            "release": "2025.11.11",
+            "credit": "作詞・作曲・編曲：佐々木喫茶",
+            "appleMusic": "https://embed.music.apple.com/jp/song/bot%E3%81%B0%E3%81%A3%E3%81%8B/1849068203",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/1987475257012167167",
+                    "https://x.com/PhantomSiita/status/1989953422720995541"
+                ],
+                "mv": [
+                    "https://youtu.be/tJofqLSYjM8"
+                ],
+                "live": [
+                    "https://youtu.be/-UnQu9eGVIE"
+                ],
+                "vocal": [
+                    "https://youtu.be/recl5oSGmeE"
+                ],
+                "dance": [
+                    "https://youtu.be/gIfedWv9lYY"
+                ],
+                "behind": [
+                    "https://youtu.be/1pRx47zdMMQ"
+                ],
+                "other": [
+                    "https://youtu.be/q1kJKhC6clc",
+                    "https://youtu.be/EDI9sD5Tzho"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/j9G0v4MA6iA",
+                    "https://www.youtube.com/shorts/QYcqI16WaCw",
+                    "https://www.youtube.com/shorts/hfMqnyMiflg",
+                    "https://www.youtube.com/shorts/d-0HTvmb9pE",
+                    "https://www.youtube.com/shorts/xQTrjv6PTe0",
+                    "https://www.youtube.com/shorts/4pCSFtPJdI8",
+                    "https://www.youtube.com/shorts/Q0sMvTCmi90",
+                    "https://www.youtube.com/shorts/S_CdqglE--A",
+                    "https://www.youtube.com/shorts/ceaBzE-hnuM",
+                    "https://www.youtube.com/shorts/NzI1XvMgWzI",
+                    "https://www.youtube.com/shorts/XINPORZIgxI",
+                    "https://www.youtube.com/shorts/PkBuIqSFcLA",
+                    "https://www.youtube.com/shorts/zURkhf2Zb40",
+                    "https://www.youtube.com/shorts/FENe_9-UAEc",
+                    "https://www.youtube.com/shorts/Xi7-H9uTwrg",
+                    "https://www.youtube.com/shorts/c10wesWybPI",
+                    "https://www.youtube.com/shorts/DHnc_2Fq0Tw",
+                    "https://www.youtube.com/shorts/uHU-eSx-OgE",
+                    "https://www.youtube.com/shorts/6gZ-aLqggkU",
+                    "https://www.youtube.com/shorts/53MVsNVeigI",
+                    "https://www.youtube.com/shorts/auI0qtPLW2o",
+                    "https://www.youtube.com/shorts/xiIbGTC4n7A",
+                    "https://www.youtube.com/shorts/_04XtRhHGpA",
+                    "https://www.youtube.com/shorts/MIyqt_NPwE0",
+                    "https://www.youtube.com/shorts/en2y5et1CSw",
+                    "https://www.youtube.com/shorts/GRa9JRd9yGM",
+                    "https://www.youtube.com/shorts/zgnuvxFHOAk",
+                    "https://www.youtube.com/shorts/3urBVZEAVeI",
+                    "https://www.youtube.com/shorts/L-qi7Lj96ws",
+                    "https://www.youtube.com/shorts/K1uIPHnqpWk",
+                    "https://www.youtube.com/shorts/U4RSCBu1lCM",
+                    "https://www.youtube.com/shorts/o7n9h53trHc"
+                ],
+                "fancam": [
+                    "https://youtu.be/88hlVTIVctQ"
+                ]
+            }
         },
         "barairo": {
             "title": "薔薇色の月",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/87/56/4f875644-4633-7080-31d1-a9ca916abc6d/26UMGIM00404.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/87/56/4f875644-4633-7080-31d1-a9ca916abc6d/26UMGIM00404.rgb.jpg/1024x1024.jpg",
+            "release": "2026.01.30",
+            "credit": "作詞：なかむらゆめみる 作曲：森谷優里 / なかむらゆめみる 編曲：森谷優里",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E8%96%94%E8%96%87%E8%89%B2%E3%81%AE%E6%9C%88/1871163021",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/2016451183674593602",
+                    "https://x.com/PhantomSiita/status/2018625510327103715"
+                ],
+                "mv": [
+                    "https://youtu.be/wg71amM8LUo"
+                ],
+                "vocal": [
+                    "https://youtu.be/MlnWYxX2p8U"
+                ],
+                "behind": [
+                    "https://youtu.be/fYqFA_hNpdI"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/Otb3bwBZ7MU",
+                    "https://www.youtube.com/shorts/kq05fR4PFx8",
+                    "https://www.youtube.com/shorts/7OspTEkgZwM",
+                    "https://www.youtube.com/shorts/RVXiySwJLJ0",
+                    "https://www.youtube.com/shorts/HJ5Q758jJXM",
+                    "https://www.youtube.com/shorts/0a1OkXns5Qs",
+                    "https://www.youtube.com/shorts/H0I9CRWcb30",
+                    "https://www.youtube.com/shorts/kw-uPnxh4rk",
+                    "https://www.youtube.com/shorts/p372w9hVqwA",
+                    "https://www.youtube.com/shorts/ZhPdWmLpcbM",
+                    "https://www.youtube.com/shorts/Mv_UxW_31hQ",
+                    "https://www.youtube.com/shorts/DxX9WzDZ-EM",
+                    "https://www.youtube.com/shorts/bWkxNIwmns8",
+                    "https://www.youtube.com/shorts/RYrkVVxKq_s",
+                    "https://www.youtube.com/shorts/65f5atg6YdY"
+                ],
+                "fancam": [
+                    "https://youtu.be/aMEou357fc8",
+                    "https://youtu.be/gw4DbvTMDus"
+                ]
+            }
         },
         "mo-ii-kai": {
             "title": "もーいーかい？",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/63/29/cf63296e-9ce7-44b6-0c54-7e3a98a4c480/26UMGIM34132.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cf/63/29/cf63296e-9ce7-44b6-0c54-7e3a98a4c480/26UMGIM34132.rgb.jpg/1024x1024.jpg",
+            "release": "2026.04.05",
+            "credit": "作詞・作曲・編曲：ひとしずく×やま△",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%82%82%E3%83%BC%E3%81%84%E3%83%BC%E3%81%8B%E3%81%84%3F/1889432047",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/2040012116535705622",
+                    "https://x.com/PhantomSiita/status/2041085904924905515"
+                ],
+                "mv": [
+                    "https://youtu.be/kGe-sxrAJIw"
+                ],
+                "vocal": [
+                    "https://youtu.be/WSX-6CzsFu4"
+                ],
+                "behind": [
+                    "https://youtu.be/-AVTMn4N4B0"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/sxe1rH9FXAE",
+                    "https://www.youtube.com/shorts/7nEut0N-EZ4",
+                    "https://www.youtube.com/shorts/_awVtxjEimg",
+                    "https://www.youtube.com/shorts/qPp0_7oftIQ",
+                    "https://www.youtube.com/shorts/im8XmX3opZk",
+                    "https://www.youtube.com/shorts/K8K0kAjXVF8",
+                    "https://www.youtube.com/shorts/EIIBaNpLePI",
+                    "https://www.youtube.com/shorts/0lsgZJCjYmE",
+                    "https://www.youtube.com/shorts/jafrXk_fXiQ",
+                    "https://www.youtube.com/shorts/yaHdiMYQu9Q",
+                    "https://www.youtube.com/shorts/pnsKyEhM3AA"
+                ]
+            }
         },
         "horror-queen": {
             "title": "ホラークイーン",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8f/cc/738fcceb-a1d0-2b1d-e6ae-4499ef820eb0/26UMGIM70031.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/73/8f/cc/738fcceb-a1d0-2b1d-e6ae-4499ef820eb0/26UMGIM70031.rgb.jpg/1024x1024.jpg",
+            "release": "2026.06.05",
+            "credit": "作詞・作曲・編曲：てにをは",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%83%9B%E3%83%A9%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3/6775884916",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/2062120007673557414"
+                ],
+                "mv": [
+                    "https://youtu.be/X7Ht9CULonY"
+                ],
+                "live": [
+                    "https://youtu.be/IvH_xqQFDmM"
+                ],
+                "vocal": [
+                    "https://youtu.be/Wmxz6DQmvgQ"
+                ],
+                "behind": [
+                    "https://youtu.be/JIG0nMKWCEk"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/JHQ8uZ6t1Yw",
+                    "https://www.youtube.com/shorts/hi191bvQJFA",
+                    "https://www.youtube.com/shorts/bgmQty9OsA4",
+                    "https://www.youtube.com/shorts/LL7v58plTAc",
+                    "https://www.youtube.com/shorts/QJ2wXkmnexk",
+                    "https://www.youtube.com/shorts/QyjD6MiCHug",
+                    "https://www.youtube.com/shorts/LDxFNwuLqCE",
+                    "https://www.youtube.com/shorts/mCRnNmc2YP4"
+                ],
+                "fancam": [
+                    "https://youtu.be/c4lFnLmIFko"
+                ]
+            }
         },
         "mermaid": {
             "title": "にんぎょひめのうた",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/d2/e3/a7d2e3b0-8823-a000-aa28-96c76d858ec9/26UMGIM94003.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/d2/e3/a7d2e3b0-8823-a000-aa28-96c76d858ec9/26UMGIM94003.rgb.jpg/1024x1024.jpg",
+            "release": "2026.08.14",
+            "credit": "作詞・作曲・編曲：金山秀士 (Dream Monster)",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%81%AB%E3%82%93%E3%81%8E%E3%82%87%E3%81%B2%E3%82%81%E3%81%AE%E3%81%86%E3%81%9F/6798597750",
+            "media": {
+                "mv": [
+                    "https://youtu.be/Z-N0frXwQE4"
+                ],
+                "live": [
+                    "https://youtu.be/whAExFG-YJg"
+                ],
+                "vocal": [
+                    "https://youtu.be/TFTc0QixQYc"
+                ],
+                "behind": [
+                    "https://youtu.be/bWdyPZqfzFY"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/LIs4mrX0044",
+                    "https://www.youtube.com/shorts/CmnCQDapDzE",
+                    "https://www.youtube.com/shorts/tpELSveTI_E",
+                    "https://www.youtube.com/shorts/Nk7UgTKHyJQ",
+                    "https://www.youtube.com/shorts/Kvq0jMlHn7c",
+                    "https://www.youtube.com/shorts/kaplSdK1zJ4",
+                    "https://www.youtube.com/shorts/VlhpeJyY08U",
+                    "https://www.youtube.com/shorts/RLAyfm7P5fw",
+                    "https://www.youtube.com/shorts/ofKeEmtmwl4",
+                    "https://www.youtube.com/shorts/kzJiOdLgb-k",
+                    "https://www.youtube.com/shorts/ok-hbaVy1Ac",
+                    "https://www.youtube.com/shorts/BWe5bmBKdRo",
+                    "https://www.youtube.com/shorts/yW6MRU9YmzA",
+                    "https://www.youtube.com/shorts/YgjnMWTxXIs",
+                    "https://www.youtube.com/shorts/aTGx5lae88Y",
+                    "https://www.youtube.com/shorts/Lhdq_aVaZqs"
+                ]
+            }
         },
         "sweetpea": {
             "title": "スイートピー",
             "group": "singles",
-            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/2e/d6/cf2ed615-efd4-49f4-ff46-bfb6cad0fd11/26UM1IM19565.rgb.jpg/1024x1024.jpg"
+            "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/2e/d6/cf2ed615-efd4-49f4-ff46-bfb6cad0fd11/26UM1IM19565.rgb.jpg/1024x1024.jpg",
+            "release": "2026.10.11",
+            "credit": "作詞・作曲・編曲：Miku Nakamura",
+            "appleMusic": "https://embed.music.apple.com/jp/song/%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%94%E3%83%BC/6819174670",
+            "media": {
+                "lyrics": [
+                    "https://x.com/PhantomSiita/status/2108861523888427072"
+                ],
+                "mv": [
+                    "https://youtu.be/P7nWytByzug"
+                ],
+                "vocal": [
+                    "https://youtu.be/howkchVOqd8"
+                ],
+                "behind": [
+                    "https://youtu.be/FoWAlKa5hIw"
+                ],
+                "shorts": [
+                    "https://www.youtube.com/shorts/h1UgwZuXfRs",
+                    "https://www.youtube.com/shorts/WpBKY1rk6w4",
+                    "https://www.youtube.com/shorts/AVLzK2hFegE",
+                    "https://www.youtube.com/shorts/ZQf4ofyQpK4"
+                ]
+            }
         },
         "meguru": {
             "title": "輪廻る",
