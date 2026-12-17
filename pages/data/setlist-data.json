@@ -297,6 +297,22 @@
             ]
         },
         {
+            "id": "momoiro-utagassen-8",
+            "title": "第8回 ももいろ歌合戦 ～愛の大晦日～",
+            "sections": [
+                {
+                    "schedule": [
+                        "2024.12.31"
+                    ],
+                    "songs": [
+                        {
+                            "id": "zokuzoku"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "moth-to-a-flame",
             "title": "Phantom Siita 1st WORLD TOUR “Moth to a flame”",
             "sections": [
@@ -614,6 +630,23 @@
                         {
                             "id": "zokuzoku"
                         }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "utagoe-kissa-tif2025",
+            "title": "歌声喫茶“みてい” 【TIF2025 INFO CENTRE】",
+            "sections": [
+                {
+                    "schedule": [
+                        "2025.08.01"
+                    ],
+                    "songs": [
+                        "プレイバック part 2 / <span style=\"color: var(--color-moka);\">百花</span>（山口百恵）",
+                        "赤いスイートピー / <span style=\"color: var(--color-mona);\">もな</span>（松田聖子）",
+                        "DESIRE -情熱- / <span style=\"color: var(--color-rinka);\">凛花</span>（中森明菜）",
+                        "かもめが翔んだ日 / <span style=\"color: var(--color-miu);\">美雨</span>（渡辺真知子）"
                     ]
                 }
             ]
@@ -1786,6 +1819,23 @@
                         {
                             "id": "meguru"
                         }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "utagoe-kissa-tif2026",
+            "title": "歌声喫茶“みてい” 【TIF2026 INFO CENTRE】",
+            "sections": [
+                {
+                    "schedule": [
+                        "2026.08.02"
+                    ],
+                    "songs": [
+                        "飾りじゃないのよ涙は / <span style=\"color: var(--color-rinka);\">凛花</span>（中森明菜）",
+                        "悲しみがとまらない / <span style=\"color: var(--color-mona);\">もな</span>（杏里）",
+                        "木綿のハンカチーフ / <span style=\"color: var(--color-moka);\">百花</span>（太田裕美）",
+                        "水色の雨 / <span style=\"color: var(--color-miu);\">美雨</span>（八神純子）"
                     ]
                 }
             ]
