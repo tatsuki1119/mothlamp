@@ -3,6 +3,9 @@ Discography（一覧・曲ページ共通）
   一覧:     /?p=discography
   曲ページ: /?p=discography&s=<曲ID>
   データ:   /pages/data/discography-data.json（曲の追加・更新はここだけ。setlist も曲名を参照する）
+  披露記録: /pages/data/setlist-data.json から計算（数え方は song-stats js の先頭コメント）
+
+このページで使うリソース（共通読み込み以外）: /static/js/song-stats-20261217.js
 -->
 <div id="page-title" style="display: none;">Discography [誘蛾灯の導き]</div>
 <div id="page-description" style="display: none;">Discography
@@ -88,11 +91,44 @@ Discography（一覧・曲ページ共通）
     .discography-name {
         margin: 0;
     }
+
+    .song-stats-list li p {
+        margin-top: 0.3em;
+        margin-bottom: 0.3em;
+    }
+
+    .song-stats-list .song-stats-date {
+        display: inline-block;
+        min-width: 6.5em;
+    }
+
+    /* 曲名・公演名のリンク: 文字は白のまま、下線でリンクと分かるように */
+    a.song-stats-link {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: #ffffff66;
+        text-underline-offset: 0.25em;
+    }
+
+    a.song-stats-link:hover {
+        text-decoration-color: currentColor;
+    }
+
+    .song-stats-list .song-stats-note {
+        font-size: 0.9em;
+    }
+
+    .song-stats-list .song-stats-place {
+        opacity: 0.7;
+        font-size: 0.9em;
+    }
 </style>
 
 <div id="discography-main"></div>
 
 <div class="load-content" data-loadfile="/pages/parts/official-copyright"></div>
+
+<script src="/static/js/song-stats-20261217.js"></script>
 
 <script>
     $(function () {
@@ -138,6 +174,10 @@ Discography（一覧・曲ページ共通）
             let html = `
 <div class="contents_block">
     <h1 class="glitch-text">Discography</h1>
+</div>
+<div class="contents_block contents_block_has_a">
+    <a class="contents_block_a" href="/?p=song-stats"></a>
+    <p>全曲の披露統計（回数・初披露日・最終披露日）</p>
 </div>`;
             data.groups.forEach(function (group) {
                 const cards = Object.entries(data.songs)
@@ -224,7 +264,42 @@ Discography（一覧・曲ページ共通）
 </div>`;
         }
 
-        function renderSong(song) {
+        // ---------- 披露記録（setlist から） ----------
+        // 1 行 = 1 回の披露。区切り（1部 等）と表記の補足（リハ・アレンジ等）を書き足す
+        function renderLiveItem(e, upcoming, title) {
+            const place = e.place ? ` <span class="song-stats-place">${esc(e.place)}</span>` : "";
+            const extra = [e.part, SongStats.note(e, title)].filter(Boolean).map(esc).join(" / ");
+            return `
+            <li><p><span class="song-stats-date">${upcoming ? "【予定】" : ""}${esc(e.date)}</span>
+                <a class="song-stats-link" href="/?p=setlist#${encodeURIComponent(e.liveId)}">${esc(e.liveTitle)}</a>${place}${extra ? `
+                <span class="song-stats-note">[${extra}]</span>` : ""}</p></li>`;
+        }
+
+        function renderStats(st, title) {
+            if (!st.count && !st.upcoming.length) return "";
+            let html = `
+<div class="contents_block">
+    <h3 class="glitch-text">Live Performance</h3>
+    <p>披露回数: ${st.count}回</p>`;
+            if (st.count) {
+                html += `
+    <p>初披露: ${esc(st.first)}</p>
+    <p>最終披露: ${esc(st.last)}（${SongStats.formatDays(st.daysSince)}）</p>`;
+            }
+            const items = st.upcoming.map(e => renderLiveItem(e, true, title)).join("")
+                + st.performed.map(e => renderLiveItem(e, false, title)).join("");
+            html += `
+    <details>
+        <summary>披露した公演</summary>
+        <ul class="butterfly-list song-stats-list">${items}
+        </ul>
+    </details>
+    <p><a href="/?p=song-stats">全曲の披露統計へ</a></p>
+</div>`;
+            return html;
+        }
+
+        function renderSong(song, st) {
             const media = song.media || {};
             let html = `
 <div class="contents_block">
@@ -244,14 +319,14 @@ Discography（一覧・曲ページ共通）
         src="${esc(song.appleMusic)}"></iframe>`;
                 }
                 html += `
-</div>`;
+</div>` + renderStats(st, song.title);
                 SECTIONS.forEach(function (sec) {
                     html += renderSection(sec, media[sec.key]);
                 });
             } else {
                 html += `
     <p>準備中...</p>
-</div>`;
+</div>` + renderStats(st, song.title);
             }
             $main.html(html + backLink());
             setMeta(song.title + SITE, song.title);
@@ -275,11 +350,19 @@ Discography（一覧・曲ページ共通）
                 return;
             }
             const song = data.songs[songId];
-            if (song && song.list !== false) {
-                renderSong(song);
-            } else {
+            if (!song || song.list === false) {
                 renderNotFound(songId);
+                return;
             }
+            // 披露記録が取れなくても曲ページは出す
+            $.getJSON("/pages/data/setlist-data.json?nocache=" + Date.now())
+                .done(function (setlist) {
+                    const stats = SongStats.build(setlist, new Date());
+                    renderSong(song, stats[songId] || SongStats.empty());
+                })
+                .fail(function () {
+                    renderSong(song, SongStats.empty());
+                });
         });
     });
 </script>

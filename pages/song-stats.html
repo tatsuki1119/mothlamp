@@ -1,0 +1,202 @@
+<!--
+披露統計（全曲）: /?p=song-stats
+  曲名: /pages/data/discography-data.json（並び = JSON の並び。"list": false の曲は曲ページへのリンクなし）
+  披露記録: /pages/data/setlist-data.json から計算（数え方は song-stats js の先頭コメント）
+
+このページで使うリソース（共通読み込み以外）: /static/js/song-stats-20261217.js
+-->
+<div id="page-title" style="display: none;">披露統計 [誘蛾灯の導き]</div>
+<div id="page-description" style="display: none;">ファントムシータの曲ごとのライブ披露回数・初披露日・最終披露日の一覧です。</div>
+
+<style>
+    .song-stats-scroll {
+        overflow-x: auto;
+    }
+
+    .song-stats-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9em;
+        white-space: nowrap;
+    }
+
+    .song-stats-table th,
+    .song-stats-table td {
+        padding: 0.4em 0.5em;
+        border-bottom: 1px solid #ffffff33;
+        text-align: left;
+    }
+
+    .song-stats-table td.num,
+    .song-stats-table th.num {
+        text-align: right;
+    }
+
+    .song-stats-table td.song {
+        white-space: normal;
+        min-width: 5em;
+    }
+
+    @media screen and (max-width: 500px) {
+        .song-stats-table {
+            font-size: 0.8em;
+        }
+
+        .song-stats-table th,
+        .song-stats-table td {
+            padding: 0.4em 0.25em;
+        }
+    }
+
+    .song-stats-table th {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .song-stats-table th[data-dir="asc"]::after {
+        content: " ▲";
+    }
+
+    .song-stats-table th[data-dir="desc"]::after {
+        content: " ▼";
+    }
+
+    /* 曲名・公演名のリンク: 文字は白のまま、下線でリンクと分かるように */
+    a.song-stats-link {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: #ffffff66;
+        text-underline-offset: 0.25em;
+    }
+
+    a.song-stats-link:hover {
+        text-decoration-color: currentColor;
+    }
+
+    .song-stats-table .days {
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+
+    .song-stats-table tr.zero td {
+        opacity: 0.5;
+    }
+</style>
+
+<div class="contents_block">
+    <h1 class="glitch-text">披露統計</h1>
+    <p>セットリストをもとに、曲ごとのライブ披露回数・初披露日・最終披露日をまとめています。下線付きの曲名から曲ページへ移動できます。見出しをクリックで並べ替えできます。</p>
+</div>
+
+<div class="contents_block">
+    <p id="song-stats-today"></p>
+    <div class="song-stats-scroll">
+        <table class="song-stats-table" id="song-stats-table">
+            <thead>
+                <tr>
+                    <th data-key="order">曲</th>
+                    <th data-key="count" class="num">回数</th>
+                    <th data-key="first">初披露</th>
+                    <th data-key="last">最終披露</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<div class="contents_block">
+    <h3>数え方</h3>
+    <ul class="butterfly-list">
+        <li><p>セットリストに出てきた回数をすべて数えています（ツアーは公演日ごと、1部/2部も別）。</p></li>
+        <li><p>リハーサル・アレンジ・コラボでの披露も含みます。</p></li>
+        <li><p>中止になった公演と、これからの公演は含みません。</p></li>
+        <li><p>カバー曲は対象外です。</p></li>
+    </ul>
+</div>
+
+<div class="contents_block contents_block_has_a">
+    <a class="contents_block_a" href="/?p=setlist"></a>
+    <p>セットリストへ</p>
+</div>
+
+<script src="/static/js/song-stats-20261217.js"></script>
+
+<script>
+    $(function () {
+        function esc(s) {
+            return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        }
+
+        $.when(
+            $.getJSON("/pages/data/setlist-data.json?nocache=" + Date.now()),
+            $.getJSON("/pages/data/discography-data.json?nocache=" + Date.now())
+        ).done(function (setlistRes, discographyRes) {
+            const now = new Date();
+            const stats = SongStats.build(setlistRes[0], now);
+            const songs = discographyRes[0].songs;
+
+            const rows = Object.entries(songs).map(function ([id, song], i) {
+                const st = stats[id] || SongStats.empty();
+                return {
+                    id: id,
+                    order: i,
+                    title: song.title,
+                    link: song.list !== false,
+                    count: st.count,
+                    first: st.first,
+                    last: st.last,
+                    days: st.daysSince // 最終披露からの経過日数（最終披露の欄に併記）
+                };
+            });
+
+            const pad = n => String(n).padStart(2, "0");
+            $("#song-stats-today").text(`経過日数の基準日: ${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}（今日）`);
+
+            const $table = $("#song-stats-table");
+            const $tbody = $table.find("tbody");
+
+            function render() {
+                $tbody.html(rows.map(function (r) {
+                    const name = r.link
+                        ? `<a class="song-stats-link" href="/?p=discography&s=${encodeURIComponent(r.id)}">${esc(r.title)}</a>`
+                        : esc(r.title);
+                    return `
+                <tr class="${r.count ? "" : "zero"}">
+                    <td class="song">${name}</td>
+                    <td class="num">${r.count}</td>
+                    <td>${esc(r.first || "-")}</td>
+                    <td>${esc(r.last || "-")}${r.last ? `<br><span class="days">${esc(SongStats.formatDays(r.days))}</span>` : ""}</td>
+                </tr>`;
+                }).join(""));
+            }
+
+            // 並べ替え。値なし（未披露）は常に最後
+            function sortBy(key, dir) {
+                const sign = dir === "asc" ? 1 : -1;
+                rows.sort(function (a, b) {
+                    const va = a[key], vb = b[key];
+                    const na = va === null || va === undefined, nb = vb === null || vb === undefined;
+                    if (na || nb) return na === nb ? a.order - b.order : (na ? 1 : -1);
+                    if (va < vb) return -sign;
+                    if (va > vb) return sign;
+                    return a.order - b.order;
+                });
+                $table.find("th").removeAttr("data-dir");
+                $table.find(`th[data-key="${key}"]`).attr("data-dir", dir);
+                render();
+            }
+
+            // 最初にクリックしたときの向き（曲は JSON 順、回数は多い順、初披露は古い順、最終披露は新しい順）
+            const FIRST_DIR = { order: "asc", count: "desc", first: "asc", last: "desc" };
+
+            $table.find("th").on("click", function () {
+                const key = $(this).data("key");
+                const cur = $(this).attr("data-dir");
+                sortBy(key, cur ? (cur === "asc" ? "desc" : "asc") : FIRST_DIR[key]);
+            });
+
+            sortBy("count", "desc");
+        });
+    });
+</script>
