@@ -62,6 +62,48 @@
     }
 
     /* 曲名・公演名のリンク: 文字は白のまま、下線でリンクと分かるように */
+
+    /* カバー曲 */
+    .cover-item summary p {
+        display: inline;
+    }
+
+    .cover-count {
+        font-size: 0.85em;
+        opacity: 0.7;
+        margin-left: 0.5em;
+    }
+
+    .cover-solo {
+        font-size: 0.85em;
+    }
+
+    /* メンバー名・回数の途中で改行しない */
+    .cover-nowrap,
+    .cover-count,
+    .cover-list .cover-note span {
+        white-space: nowrap;
+    }
+
+    .cover-list li p {
+        margin-top: 0.3em;
+        margin-bottom: 0.3em;
+    }
+
+    .cover-list .cover-date {
+        display: inline-block;
+        min-width: 6.5em;
+    }
+
+    .cover-list .cover-note {
+        font-size: 0.9em;
+    }
+
+    .cover-list .song-stats-place {
+        opacity: 0.7;
+        font-size: 0.9em;
+    }
+
     a.song-stats-link {
         color: inherit;
         text-decoration: underline;
@@ -105,12 +147,18 @@
 </div>
 
 <div class="contents_block">
+    <h2 class="glitch-text">カバー曲</h2>
+    <p class="keep-all-break-word">初めて披露した日が<wbr>早い順に並べています。<wbr>曲名をタップで<wbr>披露した公演を表示します。</p>
+    <div id="cover-list"></div>
+</div>
+
+<div class="contents_block">
     <h3>数え方</h3>
     <ul class="butterfly-list">
         <li><p class="keep-all-break-word">セットリストに出てきた回数を<wbr>すべて数えています<wbr>（ツアーは公演日ごと、<wbr>1部/2部も別）。</p></li>
         <li><p class="keep-all-break-word">リハーサル・<wbr>アレンジ・<wbr>コラボでの披露も<wbr>含みます。</p></li>
         <li><p class="keep-all-break-word">中止になった公演と、<wbr>これからの公演は<wbr>含みません。</p></li>
-        <li><p class="keep-all-break-word">カバー曲は<wbr>対象外です。</p></li>
+        <li><p class="keep-all-break-word">カバー曲は<wbr>表には入れず、<wbr>「カバー曲」に<wbr>まとめています。</p></li>
     </ul>
 </div>
 
@@ -125,6 +173,121 @@
     $(function () {
         function esc(s) {
             return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        }
+
+        // ---------- カバー曲（setlist で曲 ID のない行から作る） ----------
+        // 対象外: [MC] 等の [ ] 行（[リハ] は対象）、<1部> 等の区切り、<br>、???、「中止」を含む行
+        // まとめ方: 「曲名 / メンバー（アーティスト）」のメンバーを外した文字列が同じものを 1 曲とする
+        //           頭に [リハ] があれば外して補足に。別の曲名 + 余分な（…）で始まるもの（例: …（Ado）（演出リハ別、フル））は、その曲の補足に
+        function buildCovers(setlist, now) {
+            const pad = n => String(n).padStart(2, "0");
+            const today = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`;
+            const plain = s => String(s).replace(/<\/?[a-zA-Z][^>]*>/g, "").trim();
+            const rows = [];
+            const memberColor = {}; // メンバー名 → 色の CSS 変数名（setlist の span から拾う）
+            let seq = 0;
+
+            (setlist.lives || []).forEach(function (live) {
+                if (String(live.title).startsWith("【中止】")) return;
+                (live.sections || []).forEach(function (sec) {
+                    let part = "", sub = "";
+                    const items = [];
+                    (sec.songs || []).forEach(function (song) {
+                        if (typeof song !== "string") return;
+                        const text = plain(song);
+                        const marker = !/^<\/?[a-zA-Z]/.test(song) && text.match(/^<([^<>]+)>$/);
+                        if (marker) {
+                            if (/^\d+部/.test(marker[1])) { part = marker[1]; sub = ""; } else { sub = marker[1]; }
+                            return;
+                        }
+                        const body = text.replace(/^（[^）]*）/, "");
+                        if (!text || text === "???" || text.includes("中止")
+                            || (body.startsWith("[") && !body.startsWith("[リハ]"))) return;
+                        let name = text, notes = [];
+                        if (name.startsWith("[リハ]")) { name = name.slice(4).trim(); notes.push("リハ"); }
+                        let member = "";
+                        const m = name.match(/\s*\/\s*([^（/]+?)\s*(?=（|$)/);
+                        if (m) {
+                            member = m[1];
+                            name = name.replace(m[0], "");
+                            const c = song.match(/var\(--color-([a-z]+)\)/);
+                            if (c) memberColor[member] = c[1];
+                        }
+                        items.push({ name: name, member: member, notes: notes, part: [part, sub].filter(Boolean).join(" ") });
+                    });
+                    if (!items.length) return;
+                    (sec.schedule || []).forEach(function (sch) {
+                        const parsed = SongStats.parseSchedule(sch);
+                        parsed.dates.forEach(function (date) {
+                            if (date > today) return;
+                            items.forEach(function (it) {
+                                rows.push(Object.assign({ date: date, liveId: live.id, liveTitle: live.title, place: parsed.place, seq: seq++ }, it));
+                            });
+                        });
+                    });
+                });
+            });
+
+            // 「曲名（アーティスト）（補足）」を「曲名（アーティスト）」にまとめる
+            const names = [...new Set(rows.map(r => r.name))].sort((a, b) => a.length - b.length);
+            rows.forEach(function (r) {
+                const base = names.find(n => n !== r.name && r.name.startsWith(n) && /^（/.test(r.name.slice(n.length)));
+                if (base) {
+                    r.notes.push(r.name.slice(base.length).replace(/^（|）$/g, ""));
+                    r.name = base;
+                }
+            });
+
+            const map = new Map();
+            rows.forEach(function (r) {
+                if (!map.has(r.name)) map.set(r.name, []);
+                map.get(r.name).push(r);
+            });
+            const byOld = (a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.seq - b.seq);
+            return [...map.entries()]
+                .map(([name, list]) => ({ name: name, list: list.sort(byOld) }))
+                .sort((a, b) => byOld(a.list[0], b.list[0]))
+                .map(function (c) {
+                    c.memberColor = memberColor;
+                    return c;
+                });
+        }
+
+        function memberHtml(name, colors) {
+            const c = colors[name];
+            return c ? `<span style="color: var(--color-${c});">${esc(name)}</span>` : esc(name);
+        }
+
+        function renderCovers(covers) {
+            $("#cover-list").html(covers.map(function (c) {
+                // ソロ: 披露したメンバー（初披露順）と回数。全員での披露もあれば「全員」も
+                const solo = new Map();
+                let group = 0;
+                c.list.forEach(function (e) {
+                    if (e.member) solo.set(e.member, (solo.get(e.member) || 0) + 1);
+                    else group++;
+                });
+                let soloInfo = "";
+                if (solo.size) {
+                    const names = [...solo.entries()].map(([n, k]) => `<span class="cover-nowrap">${memberHtml(n, c.memberColor)}${solo.size > 1 || group ? ` ${k}回` : ""}</span>`).join("・");
+                    soloInfo = ` <span class="cover-solo">[${names}${group ? `／<span class="cover-nowrap">全員 ${group}回</span>` : ""}]</span>`;
+                }
+                const items = c.list.map(function (e) {
+                    const place = e.place ? ` <span class="song-stats-place">${esc(e.place)}</span>` : "";
+                    const extra = [e.member ? memberHtml(e.member, c.memberColor) : ""]
+                        .concat([e.part].concat(e.notes).filter(Boolean).map(esc)).filter(Boolean).join(" / ");
+                    return `
+            <li><p><span class="cover-date">${esc(e.date)}</span>
+                <a class="song-stats-link" href="/?p=setlist#${encodeURIComponent(e.liveId)}">${esc(e.liveTitle)}</a>${place}${extra ? `
+                <span class="cover-note">[${extra}]</span>` : ""}</p></li>`;
+                }).join("");
+                return `
+    <details class="cover-item">
+        <summary><p>${esc(c.name)}${soloInfo}</p><span class="cover-count">${c.list.length}回</span></summary>
+        <ul class="butterfly-list cover-list">${items}
+        </ul>
+    </details>`;
+            }).join(""));
         }
 
         $.when(
@@ -194,6 +357,8 @@
             });
 
             sortBy("count", "desc");
+
+            renderCovers(buildCovers(setlistRes[0], now));
         });
     });
 </script>
