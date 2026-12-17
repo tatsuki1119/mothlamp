@@ -92,6 +92,34 @@ Discography（一覧・曲ページ共通）
         margin: 0;
     }
 
+    /* ジャケット未公開（artwork なし）の代わりの画像: 灰色の正方形 + 音符 */
+    .discography-noart {
+        width: 100%;
+        aspect-ratio: 1;
+        background: #3a3a3c url("https://assets.mothlamp.info/icon/note.png") no-repeat center / 30%;
+    }
+
+    /* 一覧のカードでは曲名と重ならないよう音符を上寄せ・小さめに */
+    .discography-container .discography-noart {
+        background-position: center 12%;
+        background-size: 18%;
+    }
+
+    .discography-unreleased {
+        font-size: 0.8em;
+    }
+
+    /* 一覧のカード: img と違い div は中身の大きさを持たないので、リンクを幅いっぱいにする */
+    .discography-a:has(.discography-noart) {
+        display: block;
+        width: 100%;
+    }
+
+    .discography-noart-large {
+        width: min(100%, 50vh);
+        margin: auto;
+    }
+
     .song-stats-list li p {
         margin-top: 0.3em;
         margin-bottom: 0.3em;
@@ -185,8 +213,10 @@ Discography（一覧・曲ページ共通）
                     .map(([id, song]) => `
         <div class="discography-container">
             <a href="/?p=discography&s=${encodeURIComponent(id)}" class="discography-a">
-                <p class="discography-name">${esc(song.title)}${isReady(song) ? "" : "(準備中)"}</p>
-                <img src="${esc(song.artwork)}" alt="" class="discography-img">
+                <p class="discography-name keep-all-break-word">${esc(song.title)}${isReady(song) ? "" : `<br><span class="discography-unreleased">(未リリース)</span>`}</p>
+                ${song.artwork
+                    ? `<img src="${esc(song.artwork)}" alt="" class="discography-img">`
+                    : `<div class="discography-img discography-noart"></div>`}
             </a>
         </div>`).join("");
                 if (!cards) return;
@@ -305,7 +335,7 @@ Discography（一覧・曲ページ共通）
 <div class="contents_block">
     ${song.artwork ? `<div class="protected-img-wrapper">
         <img src="${esc(song.artwork)}" alt="artwork" id="artwork" class="protected-img" style="max-height: 50vh; margin: auto;">
-    </div>` : ""}
+    </div>` : `<div class="discography-noart discography-noart-large"></div>`}
     <h1 class="glitch-text">${esc(song.title)}</h1>`;
             if (isReady(song)) {
                 html += `
@@ -319,15 +349,17 @@ Discography（一覧・曲ページ共通）
         src="${esc(song.appleMusic)}"></iframe>`;
                 }
                 html += `
-</div>` + renderStats(st, song.title);
-                SECTIONS.forEach(function (sec) {
-                    html += renderSection(sec, media[sec.key]);
-                });
+</div>`;
             } else {
                 html += `
-    <p>準備中...</p>
-</div>` + renderStats(st, song.title);
+    <p>未リリース</p>
+</div>`;
             }
+            // 未リリースの曲も、ライブ披露と media（ライブ映像など）があれば出す
+            html += renderStats(st, song.title);
+            SECTIONS.forEach(function (sec) {
+                html += renderSection(sec, media[sec.key]);
+            });
             $main.html(html + backLink());
             setMeta(song.title + SITE, song.title);
         }

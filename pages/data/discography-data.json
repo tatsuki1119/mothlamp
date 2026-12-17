@@ -688,23 +688,27 @@
         },
         "velvet-phantom": {
             "title": "Velvet Phantom",
-            "list": false
+            "group": "singles"
         },
         "mona-solo": {
             "title": "私だけしか愛せないビョーキ",
-            "list": false
+            "group": "singles"
         },
         "miu-solo": {
             "title": "わたしかくれんぼ",
-            "list": false
+            "group": "singles"
         },
         "rinka-solo": {
             "title": "どうしよう！",
-            "list": false
+            "group": "singles"
         },
         "moka-solo": {
             "title": "逝人に咲く",
-            "list": false
+            "group": "singles"
+        },
+        "toryanse": {
+            "title": "とおりゃんせ",
+            "group": "singles"
         }
     }
 }

@@ -1705,7 +1705,7 @@
                         },
                         {
                             "id": "moka-solo",
-                            "display": "<新曲> 逝人に咲く！ / <span style=\"color: var(--color-moka);\">百花</span>"
+                            "display": "<新曲> 逝人に咲く / <span style=\"color: var(--color-moka);\">百花</span>"
                         },
                         {
                             "id": "conflicting"
@@ -1746,7 +1746,10 @@
                             "id": "meguru"
                         },
                         "[MC]",
-                        "<新曲> とおりゃんせ",
+                        {
+                            "id": "toryanse",
+                            "display": "<新曲> とおりゃんせ"
+                        },
                         {
                             "id": "zokuzoku"
                         }
