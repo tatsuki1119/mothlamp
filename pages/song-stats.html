@@ -131,7 +131,6 @@
 </div>
 
 <div class="contents_block">
-    <p id="song-stats-today" class="keep-all-break-word"></p>
     <div class="song-stats-scroll">
         <table class="song-stats-table" id="song-stats-table">
             <thead>
@@ -311,8 +310,6 @@
                 };
             });
 
-            const pad = n => String(n).padStart(2, "0");
-            $("#song-stats-today").text(`経過日数の基準日: ${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}`);
 
             const $table = $("#song-stats-table");
             const $tbody = $table.find("tbody");
