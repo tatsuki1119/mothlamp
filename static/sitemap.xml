@@ -6,12 +6,7 @@
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=about</loc>
-        <lastmod>2025-08-29</lastmod>
-    </url>
-
-    <url>
-        <loc>https://mothlamp.info/?p=articles</loc>
+        <loc>https://mothlamp.info/?p=site.about</loc>
         <lastmod>2025-08-29</lastmod>
     </url>
 
@@ -26,7 +21,7 @@
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=notice</loc>
+        <loc>https://mothlamp.info/?p=site.notice</loc>
         <lastmod>2025-08-29</lastmod>
     </url>
 
@@ -36,17 +31,17 @@
     </url>
 
         <url>
-        <loc>https://mothlamp.info/?p=donation</loc>
+        <loc>https://mothlamp.info/?p=site.donation</loc>
         <lastmod>2025-08-29</lastmod>
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=discord</loc>
+        <loc>https://mothlamp.info/?p=site.discord</loc>
         <lastmod>2025-08-29</lastmod>
     </url>
 
     <url>
-        <loc>https://mothlamp.info/?p=articles.0002-setlist</loc>
+        <loc>https://mothlamp.info/?p=setlist</loc>
         <lastmod>2025-01-13</lastmod>
     </url>
 </urlset>

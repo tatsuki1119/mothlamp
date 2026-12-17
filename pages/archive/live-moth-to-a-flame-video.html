@@ -3,9 +3,10 @@
 </div>
 
 <div class="contents_block">
-    <h1 class="glitch-text">Phantom Siita 1st WORLD TOUR “Moth to a flame” 投稿まとめ</h1>
+    <h1 class="keep-all-break-word glitch-text">Phantom Siita 1st WORLD TOUR “Moth to a flame” 投稿まとめ</h1>
     <hr class="hr-no-margin">
     <p>一部ポストにて、おそらく投稿者側の設定により埋め込みで表示できないものがあります。その場合には下のURLから開いて見てください。（本当に削除されている可能性もあります）</p>
+    <p>各公演のセットリストは <a href="/?p=setlist#moth-to-a-flame">こちら</a></p>
 </div>
 
 <div class="contents_block">
@@ -28,7 +29,7 @@
             <div class="filter-toggle" data-key="hanagatami">HANAGATAMI</div>
             <div class="filter-toggle" data-key="sukisuki">好き好き大好き</div>
             <div class="filter-toggle" data-key="totmusica">Tot Musica</div>
-            <div class="filter-toggle" data-key="song-key-10">song-10</div>
+            <!-- <div class="filter-toggle" data-key="song-key-10">song-10</div>
             <div class="filter-toggle" data-key="song-key-11">song-11</div>
             <div class="filter-toggle" data-key="song-key-12">song-12</div>
             <div class="filter-toggle" data-key="song-key-13">song-13</div>
@@ -38,25 +39,25 @@
             <div class="filter-toggle" data-key="song-key-17">song-17</div>
             <div class="filter-toggle" data-key="song-key-18">song-18</div>
             <div class="filter-toggle" data-key="song-key-19">song-19</div>
-            <div class="filter-toggle" data-key="song-key-20">song-20</div>
+            <div class="filter-toggle" data-key="song-key-20">song-20</div> -->
             <div class="filter-toggle" data-key="mc">MC</div>
             <div class="filter-toggle" data-key="fansa">ファンサ</div>
         </div>
         <div class="filter-group">
-            <div class="filter-toggle" data-key="category-key-01">category-01</div>
-            <div class="filter-toggle" data-key="category-key-02">category-02</div>
-            <div class="filter-toggle" data-key="category-key-03">category-03</div>
-            <div class="filter-toggle" data-key="category-key-04">category-04</div>
-            <div class="filter-toggle" data-key="category-key-05">category-05</div>
-            <div class="filter-toggle" data-key="category-key-06">category-06</div>
-            <div class="filter-toggle" data-key="category-key-07">category-07</div>
-            <div class="filter-toggle" data-key="category-key-08">category-08</div>
-            <div class="filter-toggle" data-key="category-key-09">category-09</div>
-            <div class="filter-toggle" data-key="category-key-10">category-10</div>
-            <div class="filter-toggle" data-key="category-key-11">category-11</div>
-            <div class="filter-toggle" data-key="category-key-12">category-12</div>
-            <div class="filter-toggle" data-key="category-key-13">category-13</div>
-            <div class="filter-toggle" data-key="category-key-14">category-14</div>
+            <div class="filter-toggle" data-key="taipei">台北</div>
+            <div class="filter-toggle" data-key="manila">マニラ</div>
+            <div class="filter-toggle" data-key="singapore">シンガポール</div>
+            <div class="filter-toggle" data-key="san-jose">サンノゼ</div>
+            <div class="filter-toggle" data-key="anaheim">アナハイム</div>
+            <div class="filter-toggle" data-key="dallas">ダラス</div>
+            <div class="filter-toggle" data-key="houston">ヒューストン</div>
+            <div class="filter-toggle" data-key="chicago">シカゴ</div>
+            <div class="filter-toggle" data-key="new-york">ニューヨーク</div>
+            <div class="filter-toggle" data-key="toronto">トロント</div>
+            <div class="filter-toggle" data-key="utrecht">ユトレヒト</div>
+            <div class="filter-toggle" data-key="paris">パリ</div>
+            <div class="filter-toggle" data-key="berlin">ベルリン</div>
+            <div class="filter-toggle" data-key="london">ロンドン</div>
         </div>
         <div class="filter-group">
             <div class="filter-toggle" data-key="video">動画</div>
@@ -299,20 +300,20 @@
                 'fansa': 'ファンサ',
                 'video': '動画',
                 'photo': '写真',
-                'category-key-01': 'category-01',
-                'category-key-02': 'category-02',
-                'category-key-03': 'category-03',
-                'category-key-04': 'category-04',
-                'category-key-05': 'category-05',
-                'category-key-06': 'category-06',
-                'category-key-07': 'category-07',
-                'category-key-08': 'category-08',
-                'category-key-09': 'category-09',
-                'category-key-10': 'category-10',
-                'category-key-11': 'category-11',
-                'category-key-12': 'category-12',
-                'category-key-13': 'category-13',
-                'category-key-14': 'category-14',
+                'taipei': '台北',
+                'manila': 'マニラ',
+                'singapore': 'シンガポール',
+                'san-jose': 'サンノゼ',
+                'anaheim': 'アナハイム',
+                'cadallas': 'category-06',
+                'houston': 'category-07',
+                'chicago': 'category-08',
+                'new-york': 'category-09',
+                'toronto': 'category-10',
+                'utrecht': 'category-11',
+                'paris': 'category-12',
+                'berlin': 'category-13',
+                'london': 'category-14',
             };
             // フィルタをメンバーと曲名で分ける
             const memberFilters = activeFilters.filter(filterKey =>
@@ -346,20 +347,20 @@
             );
             const categoryFilters = activeFilters.filter(filterKey =>
                 [
-                    'category-key-01',
-                    'category-key-02',
-                    'category-key-03',
-                    'category-key-04',
-                    'category-key-05',
+                    'taipei',
+                    'manila',
+                    'singapore',
+                    'san-jose',
+                    'anaheim',
                     'category-key-06',
-                    'category-key-07',
-                    'category-key-08',
-                    'category-key-09',
-                    'category-key-10',
-                    'category-key-11',
-                    'category-key-12',
-                    'category-key-13',
-                    'category-key-14',
+                    'houston',
+                    'chicago',
+                    'new-york',
+                    'toronto',
+                    'utrecht',
+                    'paris',
+                    'berlin',
+                    'london',
                 ].includes(filterKey)
             );
             const mediaFilters = activeFilters.filter(filterKey =>
