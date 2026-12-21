@@ -120,6 +120,20 @@ Discography（一覧・曲ページ共通）
         margin: auto;
     }
 
+    /* Apple Music バッジ（Apple 配布の画像をそのまま使う。加工・フィルター禁止、高さ 30px 以上、周囲に高さの 1/10 以上の余白） */
+    .apple-music-badge {
+        display: block;
+        width: fit-content;
+        margin: 10px 0 0 auto;
+        line-height: 0;
+    }
+
+    .apple-music-badge img {
+        height: 30px;
+        width: auto;
+        filter: none;
+    }
+
     .song-stats-list li p {
         margin-top: 0.3em;
         margin-bottom: 0.3em;
@@ -173,6 +187,8 @@ Discography（一覧・曲ページ共通）
             { key: "fancam", title: "Fancam" }
         ];
         const SITE = " [誘蛾灯の導き]";
+        // Apple Music の「Listen on」バッジ（Apple の配布サーバーから直接読む。ja-jp / en-us）
+        const BADGE = "https://toolbox.marketingtools.apple.com/api/badges/listen-on-apple-music/badge/en-us";
         const $main = $("#discography-main");
 
         function esc(s) {
@@ -192,6 +208,18 @@ Discography（一覧・曲ページ共通）
         // 一覧のサムネイル用: Apple Music（mzstatic）の画像は URL 末尾の「1024x1024.jpg」等を書き換えると縮小版が返る
         function thumb(url, size) {
             return /mzstatic\.com\//.test(url) ? url.replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/, `/${size}x${size}.jpg`) : url;
+        }
+
+        // iTunes Search API のアートワークは、その作品の Apple Music ページへのバッジの近くに置く（Apple の規約）
+        function badge(url) {
+            if (!url) return "";
+            return `
+    <a class="apple-music-badge" href="${esc(url)}"><img src="${BADGE}" alt="Listen on Apple Music"></a>`;
+        }
+
+        // 曲ページのリンク先: 埋め込み URL（embed.music.apple.com）を通常の Apple Music の URL に
+        function songLink(song) {
+            return song.appleMusic ? song.appleMusic.replace("//embed.music.apple.com/", "//music.apple.com/") : "";
         }
 
         function backLink() {
@@ -225,6 +253,8 @@ Discography（一覧・曲ページ共通）
             </a>
         </div>`).join("");
                 if (!cards) return;
+                // タイトルのないブロック（シングル）はカードの下にバッジ（リンク先はアーティストページ）
+                const foot = group.title ? "" : badge(group.link);
 
                 let head = "";
                 if (group.title) {
@@ -234,14 +264,13 @@ Discography（一覧・曲ページ共通）
         <div class="protected-img-wrapper">
             <img src="${esc(group.artwork)}" alt="artwork" class="protected-img" loading="lazy"
                 style="max-width: 60%; max-height: 50vh; margin: auto;">
-        </div>
-        ${group.link ? `<p><a href="${esc(group.link)}" style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>` : ""}
+        </div>${badge(group.link)}
     </div>`;
                 }
                 html += `
 <div class="contents_block">${head}
     <div class="discography-wrapper">${cards}
-    </div>
+    </div>${foot}
 </div>`;
             });
             $main.html(html);
@@ -345,7 +374,7 @@ Discography（一覧・曲ページ共通）
             if (isReady(song)) {
                 html += `
     <p>${esc(song.release)}</p>
-    <p>${esc(song.credit)}</p>`;
+    <p>${esc(song.credit)}</p>${badge(songLink(song))}`;
                 if (song.appleMusic) {
                     html += `
     <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175"

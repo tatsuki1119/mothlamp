@@ -285,6 +285,21 @@
 
     <hr>
 
+    <!-- Apple Music バッジ（Apple 配布の画像をそのまま使う。加工禁止・高さ 30px 以上）。iTunes Search API のアートワークはこのバッジの近くに置く -->
+    <style>
+        .apple-music-badge {
+            display: block;
+            width: fit-content;
+            margin: 10px 0 0 auto;
+            line-height: 0;
+        }
+
+        .apple-music-badge img {
+            height: 30px;
+            width: auto;
+        }
+    </style>
+
     <h3 class="glitch-text" id="zkzk">ゾクゾク</h3>
     <p style="font-size: small;">作詞・作曲・編曲：てにをは</p>
     <p>
@@ -298,8 +313,9 @@
                 style="max-width: 60%; max-height: 50vh; margin: auto;">
         </div>
 
-        <p><a href="https://music.apple.com/jp/song/%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF/1773928384"
-                style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>
+        <a class="apple-music-badge" href="https://music.apple.com/jp/song/%E3%82%BE%E3%82%AF%E3%82%BE%E3%82%AF/1773928384"><img
+                src="https://toolbox.marketingtools.apple.com/api/badges/listen-on-apple-music/badge/en-us"
+                alt="Listen on Apple Music"></a>
     </div>
 
     <hr>
@@ -317,8 +333,9 @@
                 style="max-width: 60%; max-height: 50vh; margin: auto;">
         </div>
 
-        <p><a href="https://music.apple.com/jp/song/%E3%83%9B%E3%83%A9%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3/6775884916"
-                style="position:absolute;right:10px;bottom:10px;color:#ffffff88;">Apple Music</a></p>
+        <a class="apple-music-badge" href="https://music.apple.com/jp/song/%E3%83%9B%E3%83%A9%E3%83%BC%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3/6775884916"><img
+                src="https://toolbox.marketingtools.apple.com/api/badges/listen-on-apple-music/badge/en-us"
+                alt="Listen on Apple Music"></a>
     </div>
 </div>
 
@@ -448,3 +465,5 @@
     </div>
 
 </div>
+
+<div class="load-content" data-loadfile="/pages/parts/official-copyright"></div>
