@@ -2303,6 +2303,92 @@
                         "2026.12.24"
                     ],
                     "songs": [
+                        {
+                            "id": "horror-queen"
+                        },
+                        {
+                            "id": "sweetpea"
+                        },
+                        {
+                            "id": "mermaid"
+                        },
+                        "<br>",
+                        "<〜Special Medley〜>",
+                        "All I Want for Christmas Is You（Mariah Carey）",
+                        "<br>",
+                        "<〜Special Finale〜>",
+                        "ロマンスの神様（広瀬香美）"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "christmas-streaming-2026",
+            "title": "クリスマスYouTube生配信",
+            "sections": [
+                {
+                    "schedule": [
+                        "2026.12.25"
+                    ],
+                    "songs": [
+                        "???",
+                        "???",
+                        "???",
+                        "???"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "cdj-2627",
+            "title": "COUNTDOWN JAPAN 26/27",
+            "sections": [
+                {
+                    "schedule": [
+                        "2026.12.27"
+                    ],
+                    "songs": [
+                        "???",
+                        "???",
+                        "???",
+                        "???"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "wanna-be-friends-vol2",
+            "title": "WANNA BE FRIENDS!? vol.2",
+            "sections": [
+                {
+                    "schedule": [
+                        "2027.02.13"
+                    ],
+                    "songs": [
+                        "???",
+                        "???",
+                        "???",
+                        "???"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dear-haine-2027",
+            "title": "PhantomSiita 1st FANCLUB LIVE 2027「Dear Haine♥」",
+            "sections": [
+                {
+                    "schedule": [
+                        "2027.02.14"
+                    ],
+                    "songs": [
+                        "<1部>",
+                        "???",
+                        "???",
+                        "???",
+                        "???",
+                        "<br>",
+                        "<2部>",
                         "???",
                         "???",
                         "???",
