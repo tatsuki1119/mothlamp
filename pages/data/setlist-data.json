@@ -2348,10 +2348,27 @@
                         "2026.12.27"
                     ],
                     "songs": [
-                        "???",
-                        "???",
-                        "???",
-                        "???"
+                        {
+                            "id": "zokuzoku",
+                            "display": "[リハ]ゾクゾク（フル）"
+                        },
+                        {
+                            "id": "horror-queen"
+                        },
+                        {
+                            "id": "mermaid"
+                        },
+                        {
+                            "id": "sukikirai"
+                        },
+                        "[MC]",
+                        {
+                            "id": "hanabami",
+                            "display": "花喰み（Band arrange ver.）"
+                        },
+                        "踊（Ado）（Bon-Odo Remix）",
+                        "[MC]",
+                        "[新曲（タイトル未発表・初披露）]"
                     ]
                 }
             ]
