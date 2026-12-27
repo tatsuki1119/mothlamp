@@ -1,7 +1,7 @@
 <!--
 楽曲データ（全曲）: /?p=song-stats
   曲名: /pages/data/discography-data.json（並び = JSON の並び。"list": false の曲は曲ページへのリンクなし）
-  披露記録: /pages/data/setlist-data.json から計算（数え方は song-stats js の先頭コメント）
+  披露記録: セトリ（tatsu-pi5 の /app/api/setlist、編集は /app/tatsu/setlist）から計算（数え方は song-stats js の先頭コメント）
 
 このページで使うリソース（共通読み込み以外）: /static/js/song-stats-20261217.js
 -->
@@ -169,6 +169,11 @@
 <script src="/static/js/song-stats-20261217.js"></script>
 
 <script>
+    // セトリのデータは tatsu-pi5（app_main の /api/setlist）にある。試験環境（:8081）は試験用 app_main
+    // （ページは index に読み込まれるので、const ではなく var: 別ページで再宣言してもエラーにしない）
+    var SETLIST_URL = location.port === "8081"
+        ? "http://" + location.hostname + ":8080/app_dev/api/setlist"
+        : "https://tatsu-pi5.mothlamp.info/app/api/setlist";
     $(function () {
         function esc(s) {
             return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -290,7 +295,7 @@
         }
 
         $.when(
-            $.getJSON("/pages/data/setlist-data.json?nocache=" + Date.now()),
+            $.getJSON(SETLIST_URL),
             $.getJSON("/pages/data/discography-data.json?nocache=" + Date.now())
         ).done(function (setlistRes, discographyRes) {
             const now = new Date();

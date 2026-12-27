@@ -58,11 +58,17 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
 
 
 <script>
+    // セトリのデータは tatsu-pi5（app_main の /api/setlist）にある。試験環境（:8081）は試験用 app_main
+    // （ページは index に読み込まれるので、const ではなく var: 別ページで再宣言してもエラーにしない）
+    var SETLIST_URL = location.port === "8081"
+        ? "http://" + location.hostname + ":8080/app_dev/api/setlist"
+        : "https://tatsu-pi5.mothlamp.info/app/api/setlist";
+
     $(function () {
 
         // 曲名は discography-data.json（曲 ID → title）から引く。公演ごとに表記が違う場合は setlist-data.json の display で上書き
         $.when(
-            $.getJSON("/pages/data/setlist-data.json"),
+            $.getJSON(SETLIST_URL),
             $.getJSON("/pages/data/discography-data.json")
         ).done(function (setlistRes, discographyRes) {
 

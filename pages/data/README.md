@@ -3,6 +3,11 @@
 ## setlist-data.json（セットリスト）
 楽曲データ（/?p=song-stats）と曲ページの披露記録は、このファイルから自動で作られる。
 
+**置き場所（2026-12〜）**: サイト内ではなく tatsu-pi5 の app_main（`data/setlist/setlist-data.json`）。
+- 編集: https://tatsu-pi5.mothlamp.info/app/tatsu/setlist（tatsu ロールのみの GUI。保存するとサイトにすぐ出る、git 不要）
+- サイト（setlist / song-stats / discography）は https://tatsu-pi5.mothlamp.info/app/api/setlist から読む
+- 以下は書き方の決まり（GUI もこの形で保存する）
+
 ### 公演
 ```json
 {

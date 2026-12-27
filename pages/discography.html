@@ -3,7 +3,7 @@ Discography（一覧・曲ページ共通）
   一覧:     /?p=discography
   曲ページ: /?p=discography&s=<曲ID>
   データ:   /pages/data/discography-data.json（曲の追加・更新はここだけ。setlist も曲名を参照する）
-  披露記録: /pages/data/setlist-data.json から計算（数え方は song-stats js の先頭コメント）
+  披露記録: セトリ（tatsu-pi5 の /app/api/setlist、編集は /app/tatsu/setlist）から計算（数え方は song-stats js の先頭コメント）
 
 このページで使うリソース（共通読み込み以外）: /static/js/song-stats-20261217.js
 -->
@@ -173,6 +173,11 @@ Discography（一覧・曲ページ共通）
 <script src="/static/js/song-stats-20261217.js"></script>
 
 <script>
+    // セトリのデータは tatsu-pi5（app_main の /api/setlist）にある。試験環境（:8081）は試験用 app_main
+    // （ページは index に読み込まれるので、const ではなく var: 別ページで再宣言してもエラーにしない）
+    var SETLIST_URL = location.port === "8081"
+        ? "http://" + location.hostname + ":8080/app_dev/api/setlist"
+        : "https://tatsu-pi5.mothlamp.info/app/api/setlist";
     $(function () {
         // 曲ページの欄（表示順）。JSON の media.<key> に URL の配列を書く。{ "fc": URL, "title": 任意 } は FC 限定の案内文になる
         const SECTIONS = [
@@ -421,7 +426,7 @@ Discography（一覧・曲ページ共通）
                 return;
             }
             // 披露記録が取れなくても曲ページは出す
-            $.getJSON("/pages/data/setlist-data.json?nocache=" + Date.now())
+            $.getJSON(SETLIST_URL)
                 .done(function (setlist) {
                     const stats = SongStats.build(setlist, new Date());
                     renderSong(song, stats[songId] || SongStats.empty());
