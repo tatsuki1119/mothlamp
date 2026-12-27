@@ -361,6 +361,11 @@
             sortBy("count", "desc");
 
             renderCovers(buildCovers(setlistRes[0], now));
+        }).fail(function () {
+            // セトリのデータは tatsu-pi5 にある: 止まっている間は読めない
+            const msg = `<p class="keep-all-break-word">セットリストを読み込めませんでした。<wbr>しばらくしてから開き直してください。</p>`;
+            $("#song-stats-table tbody").html(`<tr><td colspan="3">${msg}</td></tr>`);
+            $("#cover-list").html(msg);
         });
     });
 </script>

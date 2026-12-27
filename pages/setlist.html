@@ -166,6 +166,11 @@ Phantom Siita 1st WORLD TOUR “Moth to a flame”
 
             });
 
+        }).fail(function () {
+            // セトリのデータは tatsu-pi5 にある: 止まっている間は読めない
+            $("#setlist-container").html(
+                `<div class="contents_block"><p class="keep-all-break-word">セットリストを読み込めませんでした。<wbr>しばらくしてから開き直してください。</p></div>`
+            );
         });
 
     });

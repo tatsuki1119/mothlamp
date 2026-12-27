@@ -345,6 +345,14 @@ Discography（一覧・曲ページ共通）
         }
 
         function renderStats(st, title) {
+            if (!st) {
+                // セトリが読めなかった（tatsu-pi5 が止まっている等）: 0 回と誤解されないように案内だけ出す
+                return `
+<div class="contents_block">
+    <h3 class="glitch-text">Live Performance</h3>
+    <p class="keep-all-break-word">セットリストを読み込めませんでした。<wbr>しばらくしてから開き直してください。</p>
+</div>`;
+            }
             if (!st.count && !st.upcoming.length) return "";
             let html = `
 <div class="contents_block">
@@ -432,7 +440,7 @@ Discography（一覧・曲ページ共通）
                     renderSong(song, stats[songId] || SongStats.empty());
                 })
                 .fail(function () {
-                    renderSong(song, SongStats.empty());
+                    renderSong(song, null);
                 });
         });
     });
