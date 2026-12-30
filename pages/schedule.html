@@ -289,6 +289,11 @@
             <h4 id="calendar-title"></h4>
             <div id="next-month" class="calendar-nav">▶</div>
         </div>
+        <div class="calendar-jump">
+            <select id="jump-year" aria-label="年"></select>
+            <select id="jump-month" aria-label="月"></select>
+            <button type="button" id="jump-today" class="calendar-jump-btn">今月</button>
+        </div>
         <div class="calendar-grid">
             <div class="dow">Sun</div>
             <div class="dow">Mon</div>
@@ -375,6 +380,32 @@
         cursor: pointer;
         user-select: none;
         line-height: 1;
+    }
+
+    /* 年月ジャンプ */
+
+    .calendar-jump {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin: 6px 0 10px;
+    }
+
+    .calendar-jump select,
+    .calendar-jump-btn {
+        padding: 5px 8px;
+        border: 1px solid #757575;
+        border-radius: 5px;
+        background-color: #391515;
+        color: #dddddd;
+        font-size: 0.9em;
+        line-height: 1.2;
+        cursor: pointer;
+        width: auto;
+        flex: 0 0 auto;
+        margin: 0;
+        white-space: nowrap;
     }
 
     /* 曜日ヘッダ */
@@ -512,28 +543,59 @@
 
 
     // =========================
+    // 日付（JST）の変換・日付別の索引
+    // =========================
+    // JST は夏時間なしの UTC+9 固定なので、9 時間ずらして UTC として読む
+    // （toLocaleString(timeZone) は重いので、1 件 1 回だけにする）
+    function toJstParts(dateStr) {
+        const t = Date.parse(dateStr);
+        if (isNaN(t)) return null;
+        const d = new Date(t + 9 * 60 * 60 * 1000);
+        return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), dow: d.getUTCDay() };
+    }
+
+    function dayKey(y, m, d) {
+        return `${y}-${m}-${d}`;
+    }
+
+    let indexedData = null;
+    let eventsByDay = {};
+
+    function getEventsByDay() {
+        if (indexedData !== scheduleData) {
+            eventsByDay = {};
+            scheduleData.forEach(e => {
+                const p = toJstParts(e.date);
+                if (!p) return;
+                const key = dayKey(p.y, p.m, p.d);
+                (eventsByDay[key] = eventsByDay[key] || []).push(e);
+            });
+            indexedData = scheduleData;
+        }
+        return eventsByDay;
+    }
+
+    // =========================
     // カレンダー描画
     // =========================
     function renderCalendar(year, month) {
-        const nowJST = new Date(
-            new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" })
-        );
-        const todayY = nowJST.getFullYear();
-        const todayM = nowJST.getMonth();
-        const todayD = nowJST.getDate();
-        $('#calendar-days').empty();
+        const nowJST = toJstParts(new Date().toISOString());
+        const todayY = nowJST.y;
+        const todayM = nowJST.m;
+        const todayD = nowJST.d;
+        const byDay = getEventsByDay();
+        const activeKey = $('.filter-toggle.active').data('key');
         $('#calendar-title').text(`${year}.${String(month + 1).padStart(2, '0')}`);
         const firstDay = new Date(year, month, 1).getDay(); // 日曜始まり
         const totalDays = new Date(year, month + 1, 0).getDate();
+        const parts = [];
         // 空白セル
         for (let i = 0; i < firstDay; i++) {
-            $('#calendar-days').append('<div class="day empty"></div>');
+            parts.push('<div class="day empty"></div>');
         }
         for (let d = 1; d <= totalDays; d++) {
             const dayOfWeek = new Date(year, month, d).getDay(); // 0=日,6=土
-            const dayEvents = scheduleData.filter(e =>
-                isSameDay(e.date, year, month, d)
-            );
+            const dayEvents = byDay[dayKey(year, month, d)] || [];
             let dayClass = '';
             if (dayOfWeek === 0) dayClass += ' sunday';
             if (dayOfWeek === 6) dayClass += ' saturday';
@@ -549,8 +611,11 @@
                         <div class="day-number">${d}</div>
                 `;
             dayEvents.forEach(e => {
+                const tag = String(e.tag).toLowerCase();
+                // 選択中のフィルタに合わないものは最初から隠しておく
+                const hidden = (activeKey && activeKey !== 'all' && tag !== activeKey) ? ' style="display: none;"' : '';
                 html += `
-                        <div class="event ${`schedule_${String(e.tag).toLowerCase()}`}">
+                        <div class="event schedule_${tag}"${hidden}>
                             <a href="/?p=schedule_detail&sc=${e.index}">
                                 【${String(e.tag).toUpperCase()}】${e.title}
                             </a>
@@ -558,19 +623,10 @@
                     `;
             });
             html += '</div>';
-            $('#calendar-days').append(html);
-            // フィルタ適用
-            applyFilter($('.filter-toggle.active').data('key'));
+            parts.push(html);
         }
-
-        function isSameDay(dateStr, year, month, day) {
-            const d = new Date(new Date(dateStr).toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-            return (
-                d.getFullYear() === year &&
-                d.getMonth() === month &&
-                d.getDate() === day
-            );
-        }
+        // DOM への追加は 1 回だけ
+        $('#calendar-days').html(parts.join(''));
     }
 
     // =========================
@@ -585,109 +641,125 @@
 
     function renderSelectedMonth() {
         renderCalendar(currentYear, currentMonth);
+        syncJumpSelects();
         applyMonthFilter();
     }
 
-    $('#prev-month').on('click', function () {
-        currentMonth--;
-        if (currentMonth < 0) {
-            currentMonth = 11;
-            currentYear--;
-        }
+    // 指定の年月へ移動（月は 0 始まり、範囲外は繰り上げ・繰り下げ）
+    function goToMonth(year, month) {
+        const d = new Date(year, month, 1);
+        currentYear = d.getFullYear();
+        currentMonth = d.getMonth();
         updateMonthUrl();
         renderSelectedMonth();
-    });
-    $('#next-month').on('click', function () {
-        currentMonth++;
-        if (currentMonth > 11) {
-            currentMonth = 0;
-            currentYear++;
-        }
-        updateMonthUrl();
-        renderSelectedMonth();
-    });
-
-    function applyMonthFilter() {
-        const selectedMonth = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
-        const monthSpecified = new URLSearchParams(location.search).has('m');
-        const jstNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-        const today = new Date(jstNow.getFullYear(), jstNow.getMonth(), jstNow.getDate());
-
-        $('#schedule li[class^="schedule_"]').each(function () {
-            const $item = $(this);
-            const itemDate = new Date($item.attr('data-date'));
-            const visible = monthSpecified ? $item.attr('data-month') === selectedMonth : itemDate >= today;
-            $item.closest('a').toggle(visible);
-        });
-
-        $('#schedule .month-separator').each(function () {
-            const $separator = $(this);
-            const hasItems = $separator.nextUntil('.month-separator').filter('a:visible').length > 0;
-            $separator.toggle(hasItems);
-        });
-        applyFilter($('.filter-toggle.active').data('key'));
     }
 
-    // =========================
-    // フィルター切り替え
-    // =========================
-    $('#filters').on('click', '.filter-toggle', function () {
-        $('.filter-toggle').removeClass('active');
-        $(this).addClass('active');
-        const key = $(this).data('key');
-        applyFilter(key);
+    $('#prev-month').on('click', function () {
+        goToMonth(currentYear, currentMonth - 1);
     });
-    // フィルター適用関数（key: all, live, other など）
-    function applyFilter(key) {
-        const $containers = $('#schedule');
-        $containers.find('[class^="schedule_"]').each(function () {
-            const $item = $(this);
-            if (key === 'all' || $item.hasClass(`schedule_${key}`)) {
-                $item.show();
-            } else {
-                $item.hide();
+    $('#next-month').on('click', function () {
+        goToMonth(currentYear, currentMonth + 1);
+    });
+
+    // =========================
+    // 年月ジャンプ
+    // =========================
+    function buildJumpSelects(data) {
+        const thisYear = new Date().getFullYear();
+        const years = data
+            .map(e => new Date(e.date).getFullYear())
+            .filter(y => !isNaN(y));
+        const minYear = Math.min(thisYear, ...years);
+        const maxYear = Math.max(thisYear, ...years);
+        const $year = $('#jump-year').empty();
+        for (let y = maxYear; y >= minYear; y--) {
+            $year.append(`<option value="${y}">${y}年</option>`);
+        }
+        const $month = $('#jump-month').empty();
+        for (let m = 0; m < 12; m++) {
+            $month.append(`<option value="${m}">${m + 1}月</option>`);
+        }
+    }
+
+    function syncJumpSelects() {
+        const $year = $('#jump-year');
+        if ($year.find(`option[value="${currentYear}"]`).length === 0) {
+            $year.append(`<option value="${currentYear}">${currentYear}年</option>`);
+        }
+        $year.val(String(currentYear));
+        $('#jump-month').val(String(currentMonth));
+    }
+
+    $('#jump-year, #jump-month').on('change', function () {
+        goToMonth(Number($('#jump-year').val()), Number($('#jump-month').val()));
+    });
+
+    // 今月：月指定を外して初期表示（今日以降の一覧）に戻す
+    $('#jump-today').on('click', function () {
+        const jstNow = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+        currentYear = jstNow.getFullYear();
+        currentMonth = jstNow.getMonth();
+        const params = new URLSearchParams(location.search);
+        params.delete('m');
+        history.replaceState(null, '', `${location.pathname}?${params.toString()}${location.hash}`);
+        renderSelectedMonth();
+    });
+
+    // =========================
+    // 表示・非表示（月・タグ）をまとめて反映
+    // =========================
+    // :visible の判定はレイアウト計算が走って重いので使わず、条件から直接決める
+    function updateVisibility() {
+        const key = $('.filter-toggle.active').data('key') || 'all';
+        const selectedMonth = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}`;
+        const monthSpecified = new URLSearchParams(location.search).has('m');
+        const t = toJstParts(new Date().toISOString());
+        const todayYmd = `${t.y}-${String(t.m + 1).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`;
+        const tagOk = el => key === 'all' || el.classList.contains(`schedule_${key}`);
+
+        // 一覧：月セパレータごとに、表示する予定の数を数える
+        const container = document.getElementById('schedule');
+        let separator = null;
+        let count = 0;
+        let firstVisibleSet = false;
+        let anyVisible = false;
+        const closeSeparator = () => {
+            if (!separator) return;
+            separator.style.display = count > 0 ? '' : 'none';
+            separator.classList.remove('is-first-visible');
+            if (count > 0 && !firstVisibleSet) {
+                separator.classList.add('is-first-visible');
+                firstVisibleSet = true;
+            }
+        };
+        Array.from(container.children).forEach(el => {
+            if (el.classList.contains('month-separator')) {
+                closeSeparator();
+                separator = el;
+                count = 0;
+                return;
+            }
+            const li = el.querySelector('li[data-ymd]');
+            if (!li) return;
+            const inRange = monthSpecified
+                ? li.dataset.month === selectedMonth
+                : li.dataset.ymd >= todayYmd;
+            const show = inRange && tagOk(li);
+            el.style.display = show ? '' : 'none';
+            if (show) {
+                count++;
+                anyVisible = true;
             }
         });
-        const $calendarEvents = $('#calendar-days .event');
-        $calendarEvents.each(function () {
-            const $event = $(this);
-            if (key === 'all' || $event.hasClass(`schedule_${key}`)) {
-                $event.show();
-            } else {
-                $event.hide();
-            }
+        closeSeparator();
+
+        // カレンダー内の予定
+        document.querySelectorAll('#calendar-days .event').forEach(el => {
+            el.style.display = tagOk(el) ? '' : 'none';
         });
-        // ★ 月セパレータの表示制御
-        $containers.each(function () {
-            const $container = $(this);
-            $container.find('.month-separator').each(function () {
-                const $separator = $(this);
-                // この月セパレータから次のセパレータまで
-                const $itemsInMonth = $separator
-                    .nextUntil('.month-separator')
-                    .find('[class^="schedule_"]:visible');
-                if ($itemsInMonth.length === 0) {
-                    $separator.hide();
-                } else {
-                    $separator.show();
-                }
-            });
-        });
-        // ★ 表示中の最初の月セパレータを特定
-        $('#schedule').each(function () {
-            const $container = $(this);
-            // まず「全部」から除去（visible 条件なし）
-            $container.find('.month-separator')
-                .removeClass('is-first-visible');
-            // ★ 表示中の最初の月セパレータを1つだけ決める
-            $('.month-separator').removeClass('is-first-visible');
-            $('.month-separator:visible')
-                .first()
-                .addClass('is-first-visible');
-        });
+
         $('.no-schedule-message').remove();
-        const hasVisibleItem = $('#schedule [class^="schedule_"]:visible').length > 0;
-        if (!hasVisibleItem) {
+        if (!anyVisible) {
             $('#schedule').prepend(`
             <div class="no-schedule-message" style="padding: 10px 0; text-align: center; opacity: 0.7;">
                 <svg role="img" aria-label="リボン">
@@ -702,28 +774,42 @@
         }
     }
 
+    function applyMonthFilter() {
+        updateVisibility();
+    }
+
+    // =========================
+    // フィルター切り替え
+    // =========================
+    $('#filters').on('click', '.filter-toggle', function () {
+        $('.filter-toggle').removeClass('active');
+        $(this).addClass('active');
+        updateVisibility();
+    });
+
     // =========================
     // スケジュール一覧描画
     // =========================
     function renderSchedule(data) {
         const youbiArray = ['日', '月', '火', '水', '木', '金', '土'];
-        data.sort((a, b) => new Date(a.date) - new Date(b.date));
+        data.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
         let lastMonth = '';
-        $('#schedule').empty();
+        const parts = [];
 
         data.forEach(schedule => {
-            const scheduleDate = new Date(new Date(schedule.date).toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
-            const year = scheduleDate.getFullYear();
-            const month = String(scheduleDate.getMonth() + 1).padStart(2, '0');
-            const day = String(scheduleDate.getDate()).padStart(2, '0');
+            const p = toJstParts(schedule.date);
+            if (!p) return;
+            const year = p.y;
+            const month = String(p.m + 1).padStart(2, '0');
+            const day = String(p.d).padStart(2, '0');
             const formattedDate = `${year}.${month}.${day}`;
-            const dayOfWeek = youbiArray[scheduleDate.getDay()];
+            const dayOfWeek = youbiArray[p.dow];
             const ymKey = `${year}-${month}`;
             const tagClass = `schedule_${String(schedule.tag).toLowerCase()}`;
             const tagText = String(schedule.tag).toUpperCase();
 
             if (lastMonth !== ymKey) {
-                $('#schedule').append(`
+                parts.push(`
                     <div class="month-separator" data-month="${ymKey}">
                         <span class="month">${month}</span>
                         <span class="year">${year}</span>
@@ -732,9 +818,9 @@
                 lastMonth = ymKey;
             }
 
-            $('#schedule').append(`
+            parts.push(`
                 <a href="/?p=schedule_detail&sc=${schedule.index}" class="link-list-a">
-                    <li class="${tagClass}" data-date="${scheduleDate.toISOString()}" data-month="${ymKey}">
+                    <li class="${tagClass}" data-ymd="${ymKey}-${day}" data-month="${ymKey}">
                         <p class="date">
                             <svg role="img" aria-label="蝶々"><use href="#butterfly"></use></svg>${formattedDate}（${dayOfWeek}）【${tagText}】
                         </p>
@@ -744,8 +830,10 @@
             `);
         });
 
+        // DOM への追加は 1 回だけ
+        $('#schedule').html(parts.join(''));
         $('#schedule-loading').hide();
-        applyMonthFilter();
+        updateVisibility();
     }
 
     $(function () {
@@ -756,9 +844,11 @@
             scheduleData = data;
             const today = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
             const params = new URLSearchParams(location.search);
-            const requestedMonth = /^(\\d{4})-(0[1-9]|1[0-2])$/.exec(params.get('m') || '');
+            const requestedMonth = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(params.get('m') || '');
             currentYear = requestedMonth ? Number(requestedMonth[1]) : today.getFullYear();
             currentMonth = requestedMonth ? Number(requestedMonth[2]) - 1 : today.getMonth();
+            buildJumpSelects(data);
+            syncJumpSelects();
             renderCalendar(currentYear, currentMonth);
             $('#calendar-loading').hide();
             renderSchedule(data);
